@@ -30,12 +30,15 @@ Design choices made for financial documents:
 Requires Python 3.10+. On Windows, keep the virtual environment on a short path, because the install can exceed the Windows path limit.
 
 ```bash
+git clone https://github.com/hvs515/Financial-Document-Intelligence-system.git
+cd Financial-Document-Intelligence-system
 python -m venv ~/.venvs/findoc
-~/.venvs/findoc/Scripts/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-~/.venvs/findoc/Scripts/python -m pip install -e ".[llm,finetune,qdrant,office,dev]"
+source ~/.venvs/findoc/Scripts/activate    # Linux and macOS: source ~/.venvs/findoc/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[llm,finetune,qdrant,office,dev]"
 ```
 
-The second line installs CPU-only PyTorch. Skip it on a GPU machine. On Linux or macOS, the path is `bin/python`.
+On Windows, run these in Git Bash. The `torch` line installs CPU-only PyTorch, so skip it on a GPU machine.
 
 For scanned documents, install Tesseract. On Windows:
 
@@ -69,9 +72,10 @@ Llama models also work, but Meta gates them on Hugging Face, so accept the licen
 
 ## Fine-tuning
 
-QLoRA needs a CUDA GPU. Without one, use [notebooks/finetune_colab.ipynb](notebooks/finetune_colab.ipynb).
+QLoRA needs a CUDA GPU. Without one, use [notebooks/finetune_colab.ipynb](notebooks/finetune_colab.ipynb). The first line below adds `bitsandbytes`, which the setup above leaves out.
 
 ```bash
+python -m pip install -e ".[qlora]"
 python -m findoc.finetune.prepare --out data/finetune --negatives 0.1
 python -m findoc.finetune.train --mode qlora --train data/finetune/train.jsonl --eval data/finetune/valid.jsonl --output outputs/qwen-finqa
 python -m findoc.finetune.evaluate --load-in-4bit --model Qwen/Qwen2.5-7B-Instruct --adapter outputs/qwen-finqa --test data/finetune/test.jsonl
