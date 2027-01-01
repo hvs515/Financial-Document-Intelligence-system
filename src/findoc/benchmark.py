@@ -241,12 +241,20 @@ def _share(flags: list[bool]) -> float | None:
 
 
 def summarize_retrieval(records: list[dict], setting: str) -> dict:
-    scored = [record[setting] for record in records if not record["unanswerable"]]
+    by_type = defaultdict(list)
+    for record in records:
+        if not record["unanswerable"]:
+            by_type[record["type"]].append(record[setting])
+    scored = [score for scores in by_type.values() for score in scores]
     summary = {
         f"page_hit@{k}": _share([bool(s["rank"] and s["rank"] <= k) for s in scored]) for k in CUTOFFS
     }
     summary["all_evidence_pages@6"] = _share([s["all_pages_in_top_6"] for s in scored])
     summary["mrr@10"] = round(sum(1 / s["rank"] for s in scored if s["rank"]) / max(len(scored), 1), 3)
+    summary["page_hit@6_by_type"] = {
+        name: _share([bool(s["rank"] and s["rank"] <= 6) for s in scores])
+        for name, scores in sorted(by_type.items())
+    }
     return summary
 
 
@@ -331,6 +339,7 @@ def main() -> None:
         record = {
             "id": row["financebench_id"],
             "filing": row["doc_name"],
+            "type": row["question_type"],
             "unanswerable": unanswerable,
             "evidence_pages": sorted(page for _, page in wanted),
         }

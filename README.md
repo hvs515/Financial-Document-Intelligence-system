@@ -20,10 +20,38 @@ question -> top excerpts -> LLM -> answer with [n] citations -> checks -> warnin
 Design choices made for financial documents:
 
 - **Chunks never cross a page**, so a citation names an exact page.
-- **Tables stay whole.** A table too big for one chunk is split by row, with its header repeated.
+- **Tables keep their headers.** The years above a table stay attached to its figures. A table too big for one chunk is split by row, with the headers repeated.
+- **Figures aren't dropped silently.** If table detection misses a cell, the table is rebuilt from the position of its words.
 - **Unreadable pages are reported.** A scanned page that can't be read is listed as not indexed, and `ingest` exits with code 2.
 - **Answers are checked.** Numbers must appear in the excerpts the answer cites, otherwise the CLI warns. This catches some errors, not all: it can't catch the right number from the wrong row of a cited table.
 - **Training uses the production prompt**, because both import it from `qa.py`.
+
+## Results on real filings
+
+Measured on the open-source sample of [FinanceBench](https://github.com/patronus-ai/financebench): 150 questions on 84 public company filings (12,013 pages), with answers and evidence pages chosen by people. It is a hard test: its authors report that GPT-4-Turbo with a retrieval system [failed on 81% of a 150-question sample](https://arxiv.org/abs/2311.11944).
+
+**Retrieval.** How often a page holding the evidence is found:
+
+| Retriever | Search in | Top 1 | Top 6 | MRR@10 |
+|---|---|---|---|---|
+| BM25 keyword baseline | The right filing | 11% | 28% | 0.17 |
+| BM25 keyword baseline | All 84 filings | 6% | 13% | 0.08 |
+
+With 150 questions, each percentage is accurate to about ±7 points. Keyword search does worst on the 50 questions that ask for a calculated metric: 10% in the top 6 of the right filing, against 52% for the 50 written about a specific filing. Terms like "days payable outstanding" rarely appear in the statements that hold their inputs.
+
+BGE, the retriever this project uses by default, and the LLM's answers **haven't been measured on this set yet**. The [Colab notebook](notebooks/finetune_colab.ipynb) measures both.
+
+**Parsing.** None of the 481,460 numbers in the filings' text are lost in parsing. This test also exposed three faults, all fixed since:
+
+| On the 168 evidence pages | Before | After |
+|---|---|---|
+| Tables of figures with no year attached | 50 of 149 | 7 of 149 |
+| Pages where a year was lost | 21 | 0 |
+| Numbers lost | 76 of 12,576 | 0 |
+
+The third fault gave the Management's Discussion section the wrong label in 38 of the 64 10-Ks, usually that of Item 6, because its standard heading was longer than the code allowed. These fixes were made using the same filings, so the parsing figures aren't an independent test.
+
+Reproduce the baseline with `python -m findoc.benchmark --retriever bm25`. The first run takes about an hour on two CPU cores. Per-question results are in [results/benchmark_bm25.json](results/benchmark_bm25.json).
 
 ## Setup
 
@@ -72,7 +100,7 @@ Llama models also work, but Meta gates them on Hugging Face, so accept the licen
 
 ## Fine-tuning
 
-QLoRA needs a CUDA GPU. Without one, use [notebooks/finetune_colab.ipynb](notebooks/finetune_colab.ipynb). The first line below adds `bitsandbytes`, which the setup above leaves out.
+QLoRA needs a CUDA GPU. Without one, [run the notebook in Colab](https://colab.research.google.com/github/hvs515/Financial-Document-Intelligence-system/blob/main/notebooks/finetune_colab.ipynb). It uses Qwen2.5-3B, which fits a free T4. For Qwen2.5-7B on a larger GPU, run the commands below. The first line adds `bitsandbytes`, which the setup above leaves out.
 
 ```bash
 python -m pip install -e ".[qlora]"
@@ -95,17 +123,18 @@ python -m pytest
 
 ## Current status
 
-Tested on one 3-page fictional sample, on CPU, with Qwen 1.5B.
+Parsing and keyword retrieval are measured on real filings, above. Everything else has been tried only on a 3-page fictional sample, on CPU, with Qwen 1.5B.
 
 | Area | Status |
 |---|---|
-| PDF text and ruled tables | Works on the sample |
-| OCR | Works on a clean rendered page; not tried on a noisy real scan |
+| PDF text and tables | Measured on 84 real filings |
+| BGE retrieval and LLM answers on real filings | **Not measured yet** |
+| OCR | Read 42 image-only pages in the real filings, though its accuracy isn't scored; not tried on a noisy scan |
 | `.docx` through Unstructured | Works in a test; `.html`, `.txt`, `.md` and `.eml` are wired up but untested |
 | FAISS and Qdrant | Both work |
 | LoRA training | 2-step run on CPU completes and saves an adapter; that proves the code runs, not that it helps |
 | Adapter loading and evaluation | Runs on CPU, but on too few examples to say anything about quality |
-| QLoRA and the Colab notebook | **Not run**, as this machine has no GPU |
+| QLoRA and the Colab notebook | **Not run yet**, as they need a GPU |
 | Qwen 7B and Llama | **Not run** |
 | OpenAI-compatible backend | Tested only against a mocked server |
 
@@ -113,5 +142,6 @@ Known problems:
 
 - **Wrong figures are possible.** Qwen 1.5B answered one question with the prior-year column and a wrong citation. Don't rely on answers without checking the cited page.
 - **Citations aren't reliable.** Qwen 1.5B sometimes leaves them out, and the CLI warns when it does.
-- **Tables without ruled lines**, common in real filings, are probably read as plain text rather than tables.
+- **Table layout is rough.** When a table's labels sit above it, its first row of figures is treated as the header row, and currency signs often get their own column.
+- **Parsing is slow.** A 250-page 10-K takes about two minutes, mostly to find tables.
 - **Sections** are found with a regex written for 10-K-style headings.
