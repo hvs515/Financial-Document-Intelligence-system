@@ -120,7 +120,8 @@ def main() -> None:
         load_examples(args.eval, tokenizer, args.max_length, args.limit) if args.eval else None
     )
 
-    use_bf16 = has_gpu and torch.cuda.is_bf16_supported()
+    # A T4 only emulates bf16, which is several times slower than its native fp16.
+    use_bf16 = has_gpu and torch.cuda.is_bf16_supported(including_emulation=False)
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
     load_kwargs: dict = {}
     if mode == "qlora":
