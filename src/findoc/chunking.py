@@ -18,14 +18,15 @@ SECTION_RE = re.compile(
 )
 # "Item 8 of this report" and "Note 5 to the statements" are prose that mentions a section.
 _MENTION_RE = re.compile(r"^\s*(?:part|item|note)\s+\w+,?\s+(?-i:[a-z])", re.IGNORECASE)
-MAX_HEADING_CHARS = 130  # the standard headings of Items 5 and 7 run to about 120 and 95
 
 
 def _section_of(text: str) -> str | None:
     """Return the last heading in a text element. Long lines are prose, not headings."""
     heading = None
     for line in text.splitlines():
-        if len(line) <= MAX_HEADING_CHARS and SECTION_RE.match(line) and not _MENTION_RE.match(line):
+        # The standard headings of Items 5 and 7 run to about 120 and 95 characters.
+        limit = 130 if line.lstrip().lower().startswith("item") else 90
+        if len(line) <= limit and SECTION_RE.match(line) and not _MENTION_RE.match(line):
             heading = line.strip()
     return heading
 

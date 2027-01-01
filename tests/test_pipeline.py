@@ -222,7 +222,11 @@ def test_chunks_never_span_pages_and_carry_sections():
 
 def test_long_standard_headings_count_and_mentions_of_a_section_do_not():
     mda = "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations"
-    texts = ["Item 6. [Reserved]", mda, "Net sales rose 3%.", "Item 8 of this Annual Report has details.", "Margins fell."]
+    mentions = [
+        "Item 8 of this Annual Report has details.",
+        "Note 13 (Pension and Postretirement Plans) for the service cost components of net periodic benefit costs.",
+    ]
+    texts = ["Item 6. [Reserved]", mda, "Net sales rose 3%.", *mentions, "Margins fell."]
     chunks = chunk_document(Document("a.pdf", [Element("text", text, 1) for text in texts]))
     assert chunks[-1].section == mda
     assert next(chunk for chunk in chunks if "Net sales" in chunk.text).section == mda
