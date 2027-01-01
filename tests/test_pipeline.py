@@ -19,7 +19,7 @@ from findoc.benchmark import (
 )
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
-from findoc.finetune.evaluate import ask_for_format, is_correct
+from findoc.finetune.evaluate import ask_for_format, is_correct, pick_examples, show_examples
 from findoc.finetune.prepare import convert, work_out, write_answer
 from findoc.llm import OpenAICompatibleLLM, generate_all
 from findoc.models import Chunk, Document, Element, Hit
@@ -471,6 +471,18 @@ def test_the_prompted_format_is_one_the_calculator_reads():
         redone, figures = redo(text)
         assert redone == text and figures
     assert prompted[1] == plain["messages"][1] and plain["messages"][0]["content"] == "Rules:"
+
+
+def test_worked_examples_go_before_the_question():
+    def row(question, answer):
+        roles = (("system", "Rules:"), ("user", question), ("assistant", answer))
+        return {"messages": [{"role": role, "content": text} for role, text in roles], "gold": answer}
+
+    rows = [row("long " * 999, "1"), row("a", "2"), row("b", NOT_FOUND), row("c", "3"), row("d", NOT_FOUND), row("e", "4")]
+    shown = pick_examples(rows, calculations=2)
+    assert [r["gold"] for r in shown] == ["2", "3", NOT_FOUND]
+    texts = [message["content"] for message in show_examples(row("q", "5"), shown)["messages"]]
+    assert texts == ["Rules:", "a", "2", "c", "3", "b", NOT_FOUND, "q", "5"]
 
 
 def test_answers_are_recalculated_before_they_are_checked():

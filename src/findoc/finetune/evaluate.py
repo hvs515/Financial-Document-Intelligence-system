@@ -1,7 +1,9 @@
 """Compare the base model with a trained adapter on the same held-out examples.
 
     python -m findoc.finetune.evaluate --model Qwen/Qwen2.5-7B-Instruct \
-        --adapter outputs/qwen-finqa --test data/finetune/test.jsonl --limit 200 --prompted
+        --adapter outputs/qwen-finqa --test data/finetune/test.jsonl --limit 200
+
+Add --prompted and --examples to see whether changing only the prompt does as well as training.
 """
 
 from __future__ import annotations
@@ -82,6 +84,25 @@ def ask_for_format(example: dict) -> dict:
     return {**example, "messages": [{**system, "content": system["content"] + FORMAT_RULE}, *rest]}
 
 
+def pick_examples(rows: list[dict], calculations: int = 3, max_chars: int = 2000) -> list[dict]:
+    """The first short training examples: calculations, and one refusal as a reminder that it may refuse."""
+    short = [row for row in rows if len(row["messages"][1]["content"]) <= max_chars]
+    answered = [row for row in short if row["gold"] != NOT_FOUND]
+    return answered[:calculations] + [row for row in short if row["gold"] == NOT_FOUND][:1]
+
+
+def show_examples(example: dict, shown: list[dict]) -> dict:
+    """Put worked examples before the question, as earlier turns of the chat."""
+    system, *question = example["messages"]
+    turns = [message for row in shown for message in row["messages"][1:]]
+    return {**example, "messages": [system, *turns, *question]}
+
+
+def read_rows(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle]
+
+
 def score(examples: list[dict], answers: list[str]) -> dict:
     totals = {
         "answerable": 0, "answerable_correct": 0, "answerable_correct_redone": 0,
@@ -122,6 +143,9 @@ def main() -> None:
     parser.add_argument(
         "--prompted", action="store_true", help="also ask the base model for the format that training teaches"
     )
+    parser.add_argument(
+        "--examples", type=Path, help="also show the base model worked examples from this training file"
+    )
     parser.add_argument("--test", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=200)
     parser.add_argument("--skip", type=int, default=0, help="leave out the first N, if already looked at")
@@ -134,14 +158,15 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true", help="keep the runs that --out already holds")
     args = parser.parse_args()
 
-    with args.test.open(encoding="utf-8") as handle:
-        examples = [json.loads(line) for line in handle][args.skip :][: args.limit]
-
+    examples = read_rows(args.test)[args.skip :][: args.limit]
     runs = [("base", "", examples)]
     if args.adapter:
         runs.append(("adapter", args.adapter, examples))
     if args.prompted:
         runs.append(("prompted", "", [ask_for_format(example) for example in examples]))
+    if args.examples:
+        shown = pick_examples(read_rows(args.examples))
+        runs.append(("examples", "", [ask_for_format(show_examples(example, shown)) for example in examples]))
     results = {}
     if args.resume and args.out.exists():
         results = json.loads(args.out.read_text(encoding="utf-8"))
