@@ -87,13 +87,20 @@ def check_answer(text: str, hits: list[Hit]) -> tuple[list[int], list[int], list
     return valid, invalid, sorted(answer_numbers - source_numbers)
 
 
+def question_messages(question: str, hits: list[Hit]) -> list[dict]:
+    return build_messages(question, [(_hit_label(hit), hit.chunk.text) for hit in hits])
+
+
+def to_answer(text: str, hits: list[Hit]) -> Answer:
+    """Attach the checks to what the model wrote."""
+    valid, invalid, unverified = check_answer(text, hits)
+    return Answer(text, hits, valid, unverified, invalid)
+
+
 def answer_question(llm: LLM, question: str, hits: list[Hit], max_new_tokens: int = 400) -> Answer:
     if not hits:
         return Answer(NOT_FOUND, [], [], [])
-    excerpts = [(_hit_label(hit), hit.chunk.text) for hit in hits]
-    text = llm.generate(build_messages(question, excerpts), max_new_tokens=max_new_tokens)
-    valid, invalid, unverified = check_answer(text, hits)
-    return Answer(text, hits, valid, unverified, invalid)
+    return to_answer(llm.generate(question_messages(question, hits), max_new_tokens=max_new_tokens), hits)
 
 
 def _parse_json_object(text: str) -> dict | None:

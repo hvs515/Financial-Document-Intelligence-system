@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from ..llm import TransformersLLM
+from ..llm import TransformersLLM, generate_all
 from ..qa import NOT_FOUND
 
 _NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
@@ -44,16 +44,16 @@ def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
     return any(abs(value * scale - target) <= allowed for scale in (1, 100, 0.01))
 
 
-def evaluate(llm, examples: list[dict], max_new_tokens: int) -> dict:
+def evaluate(llm, examples: list[dict], max_new_tokens: int, batch_size: int = 8) -> dict:
     totals = {
         "answerable": 0, "answerable_correct": 0,
         "unanswerable": 0, "unanswerable_refused": 0,
         "cited": 0,
     }
     predictions = []
-    for example in examples:
-        messages, gold = example["messages"][:-1], example["messages"][-1]["content"]
-        prediction = llm.generate(messages, max_new_tokens=max_new_tokens)
+    texts = generate_all(llm, [example["messages"][:-1] for example in examples], max_new_tokens, batch_size)
+    for example, prediction in zip(examples, texts):
+        gold = example["messages"][-1]["content"]
         correct = is_correct(prediction, gold)
         if gold == NOT_FOUND:
             totals["unanswerable"] += 1
@@ -79,6 +79,7 @@ def main() -> None:
     parser.add_argument("--test", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=200)
     parser.add_argument("--load-in-4bit", action="store_true")
+    parser.add_argument("--batch-size", type=int, default=8, help="lower it if memory runs out")
     # Generous on purpose: the base model works step by step, and a cut-off answer would score
     # as wrong, flattering the adapter.
     parser.add_argument("--max-new-tokens", type=int, default=300)
@@ -92,7 +93,7 @@ def main() -> None:
     runs = [("base", "")] + ([("adapter", args.adapter)] if args.adapter else [])
     for name, adapter in runs:
         llm = TransformersLLM(args.model, adapter, args.load_in_4bit)
-        results[name] = evaluate(llm, examples, args.max_new_tokens)
+        results[name] = evaluate(llm, examples, args.max_new_tokens, args.batch_size)
         print(name, json.dumps(results[name]["summary"]))
         del llm
         gc.collect()

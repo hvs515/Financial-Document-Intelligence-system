@@ -13,14 +13,15 @@ import numpy as np
 import pytest
 
 from findoc import ingest
+from findoc.benchmark import BM25, evidence, first_hit_rank, grade, make_unanswerable, score_figure
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
 from findoc.finetune.evaluate import is_correct
 from findoc.finetune.prepare import convert, parse_query
-from findoc.llm import OpenAICompatibleLLM
+from findoc.llm import OpenAICompatibleLLM, generate_all
 from findoc.models import Chunk, Document, Element, Hit
 from findoc.pipeline import Pipeline
-from findoc.qa import NOT_FOUND, answer_question, check_answer, extract_field
+from findoc.qa import NOT_FOUND, answer_question, check_answer, extract_field, to_answer
 from findoc.stores import FaissStore, QdrantStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -369,6 +370,21 @@ def test_openai_backend_sends_a_deterministic_request():
     assert captured["temperature"] == 0 and captured["max_tokens"] == 5
 
 
+def test_batched_generation_returns_answers_in_the_order_asked():
+    class BatchLLM:
+        sizes: list[int] = []
+
+        def generate_batch(self, batch, max_new_tokens):
+            self.sizes.append(len(batch))
+            return [messages[0]["content"].upper() for messages in batch]
+
+    prompts = [[{"role": "user", "content": text}] for text in ("bb", "a", "dddd", "ccc", "eeeee")]
+    llm = BatchLLM()
+    assert generate_all(llm, prompts, 5, batch_size=2) == ["BB", "A", "DDDD", "CCC", "EEEEE"]
+    assert llm.sizes == [2, 2, 1]
+    assert generate_all(ScriptedLLM("same"), prompts[:2], 5) == ["same", "same"]  # no batch support
+
+
 def test_pipeline_end_to_end_with_stub_models(sample_pdf, tmp_path, no_tesseract):
     settings = Settings(data_dir=tmp_path)
     llm = ScriptedLLM("Net income was 84.1 million [1].")
@@ -457,3 +473,69 @@ def test_training_masks_the_prompt_and_drops_oversized_examples():
     batch = PadCollator(0)([encoded, {key: value[:2] for key, value in encoded.items()}])
     assert batch["input_ids"].shape == (2, len(encoded["input_ids"]))
     assert batch["labels"][1, -1] == -100 and batch["attention_mask"][1, -1] == 0
+
+
+# --- benchmark on real filings ---
+
+
+def _question(company: str, doc: str, question: str, page: int = 59) -> dict:
+    proof = [{"doc_name": doc, "evidence_page_num": page}]
+    return {"company": company, "doc_name": doc, "question": question, "evidence": proof}
+
+
+def test_evidence_pages_are_converted_to_the_page_numbers_chunks_use():
+    wanted = evidence(_question("3M", "3M_2018_10K", "What is 3M's capex?", page=59))
+    assert wanted == {("3M_2018_10K.pdf", 60)}
+    assert first_hit_rank([("3M_2018_10K.pdf", 59), ("3M_2018_10K.pdf", 60)], wanted) == 2
+    assert first_hit_rank([("3M_2017_10K.pdf", 60)], wanted) is None  # right page, wrong filing
+
+
+def test_unanswerable_questions_name_a_company_the_filing_is_not_about():
+    rows = [
+        _question("3M", "3M_2018_10K", "What is 3M's capex?"),
+        _question("Nike", "NIKE_2019_10K", "What are Nike's current assets?"),
+        _question("Nike", "NIKE_2019_10K", "Did inventories fall?"),  # any filing might answer this
+    ]
+    made = make_unanswerable(rows, 10)
+    assert [(row["company"], row["doc_name"]) for row in made] == [
+        ("3M", "NIKE_2019_10K"), ("Nike", "3M_2018_10K"),
+    ]
+
+
+def test_bm25_ranks_matching_text_first_and_can_be_limited_to_one_file():
+    texts = [("a.pdf", "capital expenditures 1,577"), ("a.pdf", "legal matters"), ("b.pdf", "capital expenditures")]
+    index = BM25([Chunk(id=str(i), text=text, source=source, page=i + 1) for i, (source, text) in enumerate(texts)])
+    assert index.search("capital expenditures of 1,577", 3)[0].chunk.page == 1
+    assert [hit.chunk.page for hit in index.search("capital expenditures", 5, "b.pdf")] == [3]
+
+
+@pytest.mark.parametrize(
+    "prediction, gold, expected",
+    [
+        ("Capital expenditure was $1,577 million in FY2018 [2].", "$1577.00", True),  # the year isn't the answer
+        ("It was $1,373 million [2].", "$1577.00", False),
+        ("The ratio is 24.3", "24.26", True),
+        ("ROA was 1.43%", "0.01", True),  # rounds to the gold figure
+        ("ROA was 2.1%", "0.01", False),
+        ("The margin was 0.654", "65.4%", True),
+        ("The change was (3.7) days", "-3.7", True),
+        ("Restructuring costs were 0 [1]", "0", True),
+        ("Restructuring costs were 0.4 [1]", "0", False),
+        (NOT_FOUND, "$1577.00", False),
+    ],
+)
+def test_score_figure(prediction, gold, expected):
+    assert score_figure(prediction, gold) is expected
+
+
+def test_grade_separates_right_answers_right_pages_and_refusals():
+    row = {**_question("3M", "3M_2018_10K", "What is 3M's capex?", page=0), "answer": "$1577.00"}
+    hits = [_hit("Purchases of PP&E 1,577", 1, "3M_2018_10K.pdf"), _hit("Dividends 3,193", 2, "3M_2018_10K.pdf")]
+
+    right = grade(row, to_answer("Capex was $1,577 million [1].", hits))
+    assert right["correct"] and right["cites_evidence"] and not right["warned"]
+    wrong = grade(row, to_answer("Capex was $3,193 million [1].", hits))  # a real figure, wrongly cited
+    assert not wrong["correct"] and wrong["cites_evidence"] and wrong["warned"]
+    refusal = grade({**row, "unanswerable": True}, to_answer(NOT_FOUND, hits))
+    assert refusal["refused"] and refusal["correct"] is None and not refusal["cites_evidence"]
+    assert grade({**row, "answer": "Yes, it is."}, to_answer("Yes [1].", hits))["correct"] is None

@@ -20,6 +20,8 @@ class TransformersLLM:
 
         self._torch = torch
         self._tokenizer = AutoTokenizer.from_pretrained(adapter or model)
+        if self._tokenizer.pad_token_id is None:
+            self._tokenizer.pad_token = self._tokenizer.eos_token
         kwargs: dict = {}
         if torch.cuda.is_available():
             kwargs["device_map"] = "auto"
@@ -40,19 +42,26 @@ class TransformersLLM:
         self._model.eval()
 
     def generate(self, messages: list[dict], max_new_tokens: int = 400) -> str:
-        prompt = self._tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
-        inputs = self._tokenizer(prompt, return_tensors="pt").to(self._model.device)
+        return self.generate_batch([messages], max_new_tokens)[0]
+
+    def generate_batch(self, batch: list[list[dict]], max_new_tokens: int = 400) -> list[str]:
+        prompts = [
+            self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+            for messages in batch
+        ]
+        # Pad on the left, so that every answer starts right after its prompt.
+        inputs = self._tokenizer(
+            prompts, return_tensors="pt", padding=len(prompts) > 1, padding_side="left"
+        ).to(self._model.device)
         with self._torch.inference_mode():
             output = self._model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,
                 do_sample=False,  # the same question over the same filing gives the same answer
-                pad_token_id=self._tokenizer.pad_token_id or self._tokenizer.eos_token_id,
+                pad_token_id=self._tokenizer.pad_token_id,
             )
-        new_tokens = output[0][inputs["input_ids"].shape[1]:]
-        return self._tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+        new_tokens = output[:, inputs["input_ids"].shape[1]:]
+        return [text.strip() for text in self._tokenizer.batch_decode(new_tokens, skip_special_tokens=True)]
 
 
 class OpenAICompatibleLLM:
@@ -90,3 +99,22 @@ def build_llm(settings: Settings) -> LLM:
     if settings.llm_backend == "openai":
         return OpenAICompatibleLLM(settings.llm_base_url, settings.llm_model, settings.llm_api_key)
     raise ValueError(f"Unknown LLM backend: {settings.llm_backend}")
+
+
+def generate_all(llm: LLM, prompts: list[list[dict]], max_new_tokens: int, batch_size: int = 8) -> list[str]:
+    """Answer many prompts, in batches when the backend can. Evaluation runs need this to be fast.
+
+    Prompts of similar length share a batch to limit padding. The longest go first, so a batch size
+    that doesn't fit in memory fails at once.
+    """
+    if not hasattr(llm, "generate_batch"):
+        return [llm.generate(messages, max_new_tokens) for messages in prompts]
+    order = sorted(range(len(prompts)), key=lambda i: -sum(len(m["content"]) for m in prompts[i]))
+    answers = [""] * len(prompts)
+    for start in range(0, len(order), batch_size):
+        rows = order[start : start + batch_size]
+        texts = llm.generate_batch([prompts[row] for row in rows], max_new_tokens)
+        for row, text in zip(rows, texts):
+            answers[row] = text
+        print(f"answered {start + len(rows)}/{len(prompts)}", flush=True)
+    return answers
