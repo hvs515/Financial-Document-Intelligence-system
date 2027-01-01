@@ -1,0 +1,7 @@
+{
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "mode": "qlora",
+  "train_examples": 2000,
+  "train_loss": 0.21863011980056762,
+  "steps": 125
+}

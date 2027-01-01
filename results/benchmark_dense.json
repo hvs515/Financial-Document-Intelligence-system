@@ -1,0 +1,4731 @@
+{
+ "benchmark": "FinanceBench open-source sample",
+ "questions": 150,
+ "filings": 84,
+ "retriever": "BAAI/bge-small-en-v1.5",
+ "llm": "Qwen/Qwen2.5-3B-Instruct",
+ "settings": {
+  "chunk_chars": 1200,
+  "chunk_overlap": 150,
+  "top_k": 6
+ },
+ "versions": {
+  "pymupdf": "2.3",
+  "sentence-transformers": "6.3.0",
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu130"
+ },
+ "parsing": {
+  "pages": 12013,
+  "chunks": 64327,
+  "figures_in_pdf_text": 481460,
+  "figures_kept": 1.0
+ },
+ "retrieval": {
+  "within_filing": {
+   "page_hit@1": 0.2,
+   "page_hit@3": 0.287,
+   "page_hit@6": 0.393,
+   "page_hit@10": 0.48,
+   "all_evidence_pages@6": 0.327,
+   "mrr@10": 0.274,
+   "page_hit@6_by_type": {
+    "domain-relevant": 0.3,
+    "metrics-generated": 0.36,
+    "novel-generated": 0.52
+   }
+  },
+  "across_all_filings": {
+   "page_hit@1": 0.087,
+   "page_hit@3": 0.153,
+   "page_hit@6": 0.18,
+   "page_hit@10": 0.273,
+   "all_evidence_pages@6": 0.153,
+   "mrr@10": 0.132,
+   "page_hit@6_by_type": {
+    "domain-relevant": 0.16,
+    "metrics-generated": 0.14,
+    "novel-generated": 0.24
+   }
+  }
+ },
+ "answers": {
+  "figure_questions": 52,
+  "figure_accuracy": 0.077,
+  "questions_needing_a_reader": 98,
+  "arithmetic_corrected": 0,
+  "cites_an_evidence_page": 0.16,
+  "answerable_but_refused": 0.553,
+  "unanswerable_questions": 20,
+  "unanswerable_refused": 0.95,
+  "wrong_figures_with_warning": 0.8,
+  "right_figures_with_warning": 1.0
+ },
+ "parsed_filings": {
+  "3M_2018_10K": {
+   "pages": 160,
+   "figures_in_pdf": 8557,
+   "figures_lost": 0,
+   "chunks": 1033,
+   "table_chunks": 250,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "3M_2022_10K": {
+   "pages": 252,
+   "figures_in_pdf": 8079,
+   "figures_lost": 0,
+   "chunks": 1433,
+   "table_chunks": 247,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "3M_2023Q2_10Q": {
+   "pages": 92,
+   "figures_in_pdf": 4639,
+   "figures_lost": 0,
+   "chunks": 583,
+   "table_chunks": 114,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ACTIVISIONBLIZZARD_2019_10K": {
+   "pages": 198,
+   "figures_in_pdf": 5529,
+   "figures_lost": 0,
+   "chunks": 963,
+   "table_chunks": 135,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ADOBE_2015_10K": {
+   "pages": 116,
+   "figures_in_pdf": 5002,
+   "figures_lost": 0,
+   "chunks": 684,
+   "table_chunks": 153,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ADOBE_2016_10K": {
+   "pages": 112,
+   "figures_in_pdf": 4567,
+   "figures_lost": 0,
+   "chunks": 649,
+   "table_chunks": 125,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ADOBE_2017_10K": {
+   "pages": 107,
+   "figures_in_pdf": 4522,
+   "figures_lost": 0,
+   "chunks": 628,
+   "table_chunks": 126,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ADOBE_2022_10K": {
+   "pages": 99,
+   "figures_in_pdf": 3278,
+   "figures_lost": 0,
+   "chunks": 586,
+   "table_chunks": 86,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AES_2022_10K": {
+   "pages": 257,
+   "figures_in_pdf": 11179,
+   "figures_lost": 0,
+   "chunks": 1288,
+   "table_chunks": 279,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMAZON_2017_10K": {
+   "pages": 85,
+   "figures_in_pdf": 3834,
+   "figures_lost": 0,
+   "chunks": 531,
+   "table_chunks": 122,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMAZON_2019_10K": {
+   "pages": 83,
+   "figures_in_pdf": 3380,
+   "figures_lost": 0,
+   "chunks": 499,
+   "table_chunks": 116,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMCOR_2020_10K": {
+   "pages": 195,
+   "figures_in_pdf": 6244,
+   "figures_lost": 0,
+   "chunks": 884,
+   "table_chunks": 172,
+   "ocr_chunks": 20,
+   "skipped_pages": []
+  },
+  "AMCOR_2022_8K_dated-2022-07-01": {
+   "pages": 9,
+   "figures_in_pdf": 199,
+   "figures_lost": 0,
+   "chunks": 34,
+   "table_chunks": 5,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMCOR_2023Q2_10Q": {
+   "pages": 57,
+   "figures_in_pdf": 2542,
+   "figures_lost": 0,
+   "chunks": 251,
+   "table_chunks": 75,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMCOR_2023Q4_EARNINGS": {
+   "pages": 14,
+   "figures_in_pdf": 1104,
+   "figures_lost": 0,
+   "chunks": 88,
+   "table_chunks": 39,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMCOR_2023_10K": {
+   "pages": 156,
+   "figures_in_pdf": 4815,
+   "figures_lost": 0,
+   "chunks": 757,
+   "table_chunks": 153,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMD_2015_10K": {
+   "pages": 215,
+   "figures_in_pdf": 6172,
+   "figures_lost": 0,
+   "chunks": 1054,
+   "table_chunks": 117,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMD_2022_10K": {
+   "pages": 121,
+   "figures_in_pdf": 4007,
+   "figures_lost": 0,
+   "chunks": 629,
+   "table_chunks": 81,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMERICANEXPRESS_2022_10K": {
+   "pages": 260,
+   "figures_in_pdf": 8192,
+   "figures_lost": 0,
+   "chunks": 1262,
+   "table_chunks": 209,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMERICANWATERWORKS_2020_10K": {
+   "pages": 152,
+   "figures_in_pdf": 7067,
+   "figures_lost": 0,
+   "chunks": 989,
+   "table_chunks": 218,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "AMERICANWATERWORKS_2021_10K": {
+   "pages": 181,
+   "figures_in_pdf": 7271,
+   "figures_lost": 0,
+   "chunks": 1169,
+   "table_chunks": 310,
+   "ocr_chunks": 7,
+   "skipped_pages": []
+  },
+  "AMERICANWATERWORKS_2022_10K": {
+   "pages": 306,
+   "figures_in_pdf": 10163,
+   "figures_lost": 0,
+   "chunks": 1476,
+   "table_chunks": 177,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BESTBUY_2017_10K": {
+   "pages": 109,
+   "figures_in_pdf": 5006,
+   "figures_lost": 0,
+   "chunks": 595,
+   "table_chunks": 126,
+   "ocr_chunks": 1,
+   "skipped_pages": []
+  },
+  "BESTBUY_2019_10K": {
+   "pages": 107,
+   "figures_in_pdf": 4924,
+   "figures_lost": 0,
+   "chunks": 615,
+   "table_chunks": 145,
+   "ocr_chunks": 1,
+   "skipped_pages": []
+  },
+  "BESTBUY_2023_10K": {
+   "pages": 75,
+   "figures_in_pdf": 3445,
+   "figures_lost": 0,
+   "chunks": 478,
+   "table_chunks": 107,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BESTBUY_2024Q2_10Q": {
+   "pages": 30,
+   "figures_in_pdf": 1986,
+   "figures_lost": 0,
+   "chunks": 225,
+   "table_chunks": 103,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BLOCK_2016_10K": {
+   "pages": 121,
+   "figures_in_pdf": 4303,
+   "figures_lost": 0,
+   "chunks": 617,
+   "table_chunks": 115,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BLOCK_2020_10K": {
+   "pages": 158,
+   "figures_in_pdf": 5848,
+   "figures_lost": 0,
+   "chunks": 864,
+   "table_chunks": 170,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BOEING_2018_10K": {
+   "pages": 136,
+   "figures_in_pdf": 6251,
+   "figures_lost": 0,
+   "chunks": 698,
+   "table_chunks": 173,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "BOEING_2022_10K": {
+   "pages": 190,
+   "figures_in_pdf": 6946,
+   "figures_lost": 0,
+   "chunks": 823,
+   "table_chunks": 137,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "COCACOLA_2017_10K": {
+   "pages": 197,
+   "figures_in_pdf": 9227,
+   "figures_lost": 0,
+   "chunks": 1337,
+   "table_chunks": 432,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "COCACOLA_2021_10K": {
+   "pages": 183,
+   "figures_in_pdf": 7995,
+   "figures_lost": 0,
+   "chunks": 1033,
+   "table_chunks": 183,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "COCACOLA_2022_10K": {
+   "pages": 183,
+   "figures_in_pdf": 7563,
+   "figures_lost": 0,
+   "chunks": 1015,
+   "table_chunks": 157,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "CORNING_2020_10K": {
+   "pages": 138,
+   "figures_in_pdf": 6828,
+   "figures_lost": 0,
+   "chunks": 845,
+   "table_chunks": 291,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "CORNING_2021_10K": {
+   "pages": 125,
+   "figures_in_pdf": 6582,
+   "figures_lost": 0,
+   "chunks": 842,
+   "table_chunks": 327,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "CORNING_2022_10K": {
+   "pages": 159,
+   "figures_in_pdf": 6012,
+   "figures_lost": 0,
+   "chunks": 756,
+   "table_chunks": 149,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "COSTCO_2021_10K": {
+   "pages": 76,
+   "figures_in_pdf": 2754,
+   "figures_lost": 0,
+   "chunks": 384,
+   "table_chunks": 66,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "CVSHEALTH_2018_10K": {
+   "pages": 392,
+   "figures_in_pdf": 8826,
+   "figures_lost": 0,
+   "chunks": 2016,
+   "table_chunks": 195,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "CVSHEALTH_2022_10K": {
+   "pages": 213,
+   "figures_in_pdf": 7650,
+   "figures_lost": 0,
+   "chunks": 1229,
+   "table_chunks": 142,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "FOOTLOCKER_2022_8K_dated-2022-05-20": {
+   "pages": 4,
+   "figures_in_pdf": 132,
+   "figures_lost": 0,
+   "chunks": 16,
+   "table_chunks": 6,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "FOOTLOCKER_2022_8K_dated_2022-08-19": {
+   "pages": 31,
+   "figures_in_pdf": 480,
+   "figures_lost": 0,
+   "chunks": 113,
+   "table_chunks": 2,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "GENERALMILLS_2019_10K": {
+   "pages": 140,
+   "figures_in_pdf": 5940,
+   "figures_lost": 0,
+   "chunks": 802,
+   "table_chunks": 232,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "GENERALMILLS_2020_10K": {
+   "pages": 127,
+   "figures_in_pdf": 5811,
+   "figures_lost": 0,
+   "chunks": 737,
+   "table_chunks": 195,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "GENERALMILLS_2022_10K": {
+   "pages": 127,
+   "figures_in_pdf": 5190,
+   "figures_lost": 0,
+   "chunks": 654,
+   "table_chunks": 158,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JOHNSON_JOHNSON_2022Q4_EARNINGS": {
+   "pages": 24,
+   "figures_in_pdf": 2957,
+   "figures_lost": 0,
+   "chunks": 96,
+   "table_chunks": 55,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JOHNSON_JOHNSON_2022_10K": {
+   "pages": 151,
+   "figures_in_pdf": 6640,
+   "figures_lost": 0,
+   "chunks": 760,
+   "table_chunks": 137,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JOHNSON_JOHNSON_2023Q2_EARNINGS": {
+   "pages": 24,
+   "figures_in_pdf": 2929,
+   "figures_lost": 0,
+   "chunks": 87,
+   "table_chunks": 44,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30": {
+   "pages": 27,
+   "figures_in_pdf": 1907,
+   "figures_lost": 0,
+   "chunks": 105,
+   "table_chunks": 46,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JPMORGAN_2021Q1_10Q": {
+   "pages": 179,
+   "figures_in_pdf": 13264,
+   "figures_lost": 0,
+   "chunks": 982,
+   "table_chunks": 332,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JPMORGAN_2022Q2_10Q": {
+   "pages": 197,
+   "figures_in_pdf": 16673,
+   "figures_lost": 0,
+   "chunks": 1057,
+   "table_chunks": 392,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JPMORGAN_2022_10K": {
+   "pages": 382,
+   "figures_in_pdf": 18560,
+   "figures_lost": 0,
+   "chunks": 2201,
+   "table_chunks": 455,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "JPMORGAN_2023Q2_10Q": {
+   "pages": 217,
+   "figures_in_pdf": 18599,
+   "figures_lost": 0,
+   "chunks": 1184,
+   "table_chunks": 421,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "KRAFTHEINZ_2019_10K": {
+   "pages": 152,
+   "figures_in_pdf": 7495,
+   "figures_lost": 0,
+   "chunks": 905,
+   "table_chunks": 216,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "LOCKHEEDMARTIN_2020_10K": {
+   "pages": 132,
+   "figures_in_pdf": 5466,
+   "figures_lost": 0,
+   "chunks": 792,
+   "table_chunks": 102,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "LOCKHEEDMARTIN_2021_10K": {
+   "pages": 136,
+   "figures_in_pdf": 5195,
+   "figures_lost": 0,
+   "chunks": 801,
+   "table_chunks": 85,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "LOCKHEEDMARTIN_2022_10K": {
+   "pages": 130,
+   "figures_in_pdf": 5248,
+   "figures_lost": 0,
+   "chunks": 795,
+   "table_chunks": 108,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MGMRESORTS_2018_10K": {
+   "pages": 188,
+   "figures_in_pdf": 7980,
+   "figures_lost": 0,
+   "chunks": 1169,
+   "table_chunks": 328,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MGMRESORTS_2020_10K": {
+   "pages": 150,
+   "figures_in_pdf": 6283,
+   "figures_lost": 0,
+   "chunks": 1011,
+   "table_chunks": 298,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MGMRESORTS_2022Q4_EARNINGS": {
+   "pages": 15,
+   "figures_in_pdf": 867,
+   "figures_lost": 0,
+   "chunks": 84,
+   "table_chunks": 21,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MGMRESORTS_2022_10K": {
+   "pages": 220,
+   "figures_in_pdf": 6716,
+   "figures_lost": 0,
+   "chunks": 1021,
+   "table_chunks": 180,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MGMRESORTS_2023Q2_10Q": {
+   "pages": 62,
+   "figures_in_pdf": 3050,
+   "figures_lost": 0,
+   "chunks": 293,
+   "table_chunks": 76,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MICROSOFT_2016_10K": {
+   "pages": 121,
+   "figures_in_pdf": 4904,
+   "figures_lost": 0,
+   "chunks": 716,
+   "table_chunks": 110,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "MICROSOFT_2023_10K": {
+   "pages": 116,
+   "figures_in_pdf": 3979,
+   "figures_lost": 0,
+   "chunks": 646,
+   "table_chunks": 176,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NETFLIX_2015_10K": {
+   "pages": 72,
+   "figures_in_pdf": 3011,
+   "figures_lost": 0,
+   "chunks": 405,
+   "table_chunks": 85,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NETFLIX_2017_10K": {
+   "pages": 73,
+   "figures_in_pdf": 2973,
+   "figures_lost": 0,
+   "chunks": 440,
+   "table_chunks": 116,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NIKE_2018_10K": {
+   "pages": 97,
+   "figures_in_pdf": 4656,
+   "figures_lost": 0,
+   "chunks": 750,
+   "table_chunks": 236,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NIKE_2019_10K": {
+   "pages": 104,
+   "figures_in_pdf": 4561,
+   "figures_lost": 0,
+   "chunks": 586,
+   "table_chunks": 93,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NIKE_2021_10K": {
+   "pages": 109,
+   "figures_in_pdf": 4779,
+   "figures_lost": 0,
+   "chunks": 768,
+   "table_chunks": 224,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "NIKE_2023_10K": {
+   "pages": 106,
+   "figures_in_pdf": 4365,
+   "figures_lost": 0,
+   "chunks": 584,
+   "table_chunks": 94,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PAYPAL_2022_10K": {
+   "pages": 134,
+   "figures_in_pdf": 4926,
+   "figures_lost": 0,
+   "chunks": 787,
+   "table_chunks": 119,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PEPSICO_2021_10K": {
+   "pages": 549,
+   "figures_in_pdf": 11562,
+   "figures_lost": 0,
+   "chunks": 1574,
+   "table_chunks": 142,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PEPSICO_2022_10K": {
+   "pages": 503,
+   "figures_in_pdf": 11482,
+   "figures_lost": 0,
+   "chunks": 1677,
+   "table_chunks": 161,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PEPSICO_2023Q1_EARNINGS": {
+   "pages": 16,
+   "figures_in_pdf": 823,
+   "figures_lost": 0,
+   "chunks": 76,
+   "table_chunks": 30,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PEPSICO_2023_8K_dated-2023-05-05": {
+   "pages": 5,
+   "figures_in_pdf": 193,
+   "figures_lost": 0,
+   "chunks": 21,
+   "table_chunks": 9,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PEPSICO_2023_8K_dated-2023-05-30": {
+   "pages": 172,
+   "figures_in_pdf": 1777,
+   "figures_lost": 0,
+   "chunks": 743,
+   "table_chunks": 12,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "PFIZER_2021_10K": {
+   "pages": 143,
+   "figures_in_pdf": 7767,
+   "figures_lost": 0,
+   "chunks": 1496,
+   "table_chunks": 678,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "Pfizer_2023Q2_10Q": {
+   "pages": 72,
+   "figures_in_pdf": 4197,
+   "figures_lost": 0,
+   "chunks": 452,
+   "table_chunks": 134,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ULTABEAUTY_2023Q4_EARNINGS": {
+   "pages": 9,
+   "figures_in_pdf": 549,
+   "figures_lost": 0,
+   "chunks": 39,
+   "table_chunks": 14,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "ULTABEAUTY_2023_10K": {
+   "pages": 105,
+   "figures_in_pdf": 3084,
+   "figures_lost": 0,
+   "chunks": 517,
+   "table_chunks": 80,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "VERIZON_2021_10K": {
+   "pages": 120,
+   "figures_in_pdf": 5942,
+   "figures_lost": 0,
+   "chunks": 762,
+   "table_chunks": 142,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "VERIZON_2022_10K": {
+   "pages": 124,
+   "figures_in_pdf": 5881,
+   "figures_lost": 0,
+   "chunks": 748,
+   "table_chunks": 135,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "WALMART_2018_10K": {
+   "pages": 304,
+   "figures_in_pdf": 8330,
+   "figures_lost": 0,
+   "chunks": 1366,
+   "table_chunks": 203,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  },
+  "WALMART_2019_10K": {
+   "pages": 155,
+   "figures_in_pdf": 6063,
+   "figures_lost": 0,
+   "chunks": 808,
+   "table_chunks": 166,
+   "ocr_chunks": 78,
+   "skipped_pages": []
+  },
+  "WALMART_2020_10K": {
+   "pages": 170,
+   "figures_in_pdf": 5786,
+   "figures_lost": 0,
+   "chunks": 859,
+   "table_chunks": 119,
+   "ocr_chunks": 0,
+   "skipped_pages": []
+  }
+ },
+ "records": [
+  {
+   "id": "financebench_id_03029",
+   "filing": "3M_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    60
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the FY2018 capital expenditure amount for 3M, we need to look at the information provided about capital spending. According to [3], \"3M expects 2019 capital spending to be approximately $1.7 billion to $1.9 billion.\" Since this is for 2019, and assuming the range is representative of 2018, the capital expenditure for FY2018 would be around $1.7 billion to $1.9 billion.\n\nTherefore, the FY2018 capital expenditure amount for 3M is between $1.7 billion and $1.9 billion. [3]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04672",
+   "filing": "3M_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    58
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00499",
+   "filing": "3M_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    48,
+    50,
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, 3M is a capital-intensive business [1]. The document indicates that the Company expects 2023 capital spending to be approximately $1.5 billion to $1.8 billion, which aligns with the nature of a capital-intensive industry. Additionally, investments in property, plant, and equipment are mentioned, enabling growth across diverse markets and increasing manufacturing efficiency.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01226",
+   "filing": "3M_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    27
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the driving factors for the operating margin change in FY2022 for 3M, we need to consider the information provided in the excerpts. Notably, the changes in segment reporting and the measure of segment operating performance used by 3M's chief operating decision maker (CODM) were effective in the first quarter of 2022. This change impacted how 3M assesses performance and allocates resources for its business segments.\n\n[1] states that the changes in segment reporting resulted in an updated measure of segment profit/loss (business segment operating income (loss)). This implies that the operating margin change is likely due to the new measure of segment operating performance rather than traditional operating margin metrics.\n\nAdditionally, [2] mentions that business segment operating income margins increased year-on-year due to various factors such as sales growth leverage, benefits from restructuring actions, lower related charges, supply chain disruptions, and increased compensation and benefit costs. These factors collectively contributed to the increase in business segment operating income margins.\n\nGiven that the operating margin is not explicitly defined or calculated in the provided excerpts, it appears that the traditional operating margin might not be a useful metric for 3M. Instead, the company uses a more detailed measure of segment operating performance, which includes adjustments for certain expenses and income not allocated to business segments. This approach allows for a more accurate reflection of the performance and resource allocation decisions made by the CODM.\n\nTherefore, the operating margin change in FY2022 for 3M is driven by the changes in segment reporting and the new measure of segment operating performance, making traditional operating margin a less useful metric for evaluating the company's performance.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01865",
+   "filing": "3M_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    25
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00807",
+   "filing": "3M_2023Q2_10Q",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    5
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00941",
+   "filing": "3M_2023Q2_10Q",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "3M's medium-term notes program (Series F) are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023 [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01858",
+   "filing": "3M_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    62
+   ],
+   "within_filing": {
+    "rank": 5,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, 3M has maintained a stable trend of dividend distribution over the years [4]. The company has been increasing its dividend annually since 1968, marking the 65th consecutive year of dividend increases in February 2023, with a recent increase of 1% from the previous year's dividend of $1.45 per share.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02987",
+   "filing": "ACTIVISIONBLIZZARD_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    69,
+    70
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_07966",
+   "filing": "ACTIVISIONBLIZZARD_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    70,
+    73
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04735",
+   "filing": "ADOBE_2015_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    59,
+    63
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_07507",
+   "filing": "ADOBE_2016_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    62
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To find the year-over-year change in unadjusted operating income from fiscal year 2015 to fiscal year 2016, we need the operating income figures for both years. Operating income is calculated by subtracting cost of revenue and operating expenses from net income.\n\n[5] Operating expenses of $3.54 billion increased by $392.8 million, or 12%, during fiscal 2016, from $3.15 billion in fiscal 2015.\n\n[4] Net income of $1.17 billion increased by $539.2 million, or 86%, during fiscal 2016 from $629.6 million in fiscal 2015.\n\nLet's denote:\n- Operating income in fiscal year 2015 as \\( O_{2015} \\)\n- Operating income in fiscal year 2016 as \\( O_{2016} \\)\n\nGiven:\n\\[ O_{2016} = O_{2015} + 392.8 \\text{ million} \\]\n\\[ O_{2016} = 3.54 \\text{ billion} \\]\n\n\\[ O_{2015} = 3.54 \\text{ billion} - 392.8 \\text{ million} = 3.54 \\text{ billion} - 0.3928 \\text{ billion} = 3.1472 \\text{ billion} \\]\n\nYear-over-year change in operating income:\n\\[ \\text{Change} = \\frac{O_{2016} - O_{2015}}{O_{2015}} \\times 100\\% \\]\n\\[ \\text{Change} = \\frac{3.54 - 3.1472",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03856",
+   "filing": "ADOBE_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    57,
+    61
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00438",
+   "filing": "ADOBE_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    54
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00591",
+   "filing": "ADOBE_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    57
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01319",
+   "filing": "AES_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    132
+   ],
+   "within_filing": {
+    "rank": 5,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "0 [6]",
+   "correct": true,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00540",
+   "filing": "AES_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    130,
+    132
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10420",
+   "filing": "AES_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    130,
+    132
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate AES's FY2022 Return on Assets (ROA), we need to determine the average total assets for the fiscal years 2021 and 2022, and then divide the FY2022 net income by this average.\n\nFirst, let's find the total assets for 2021 and 2022:\n[5] shows the net income for 2022 as $(546) million. We need the total assets for both years to compute the average.\n\n[1] provides the basic earnings (loss) per share for 2022, which is $43.06. However, it does not directly give us the total assets. We can infer the total assets using the income statement and balance sheet information, but since we don't have the exact total assets, we'll assume the average is calculated based on the given net income and the average assets.\n\nAssuming the average total assets for 2021 and 2022 is calculated as follows:\n\\[ \\text{Average Total Assets} = \\frac{\\text{Total Assets 2021} + \\text{Total Assets 2022}}{2} \\]\n\nGiven the net income for 2022 is $(546) million, and without the exact total assets, we can use the net income to estimate the ROA:\n\\[ \\text{ROA} = \\frac{\\text{Net Income 2022}}{\\text{Average Total Assets}} \\]\n\nSince the net income for 2022 is $(546) million, and assuming the average total assets is calculated as the net income divided by the ROA, we can use the net income to estimate the ROA:\n\\[ \\text{ROA} = \\frac{-546}{\\text{Average Total Assets}} \\]\n\nWithout the exact total assets",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_06655",
+   "filing": "AMAZON_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    38,
+    40
+   ],
+   "within_filing": {
+    "rank": 9,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_08135",
+   "filing": "AMAZON_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    38
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_08286",
+   "filing": "AMAZON_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    38
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03882",
+   "filing": "AMCOR_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    50
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01935",
+   "filing": "AMCOR_2022_8K_dated-2022-07-01",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00799",
+   "filing": "AMCOR_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents. [1] Quick ratios are not mentioned or implied in the provided financial statements and notes. Analysts typically look at metrics like the current ratio, not the quick ratio, to assess a company's liquidity. The quick ratio is a measure of a company's ability to meet its short-term obligations with its most liquid assets, excluding inventory, while the current ratio includes all current assets.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01079",
+   "filing": "AMCOR_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    64
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To identify major acquisitions made by AMCOR in the fiscal years 2023, 2022, and 2021, we need to look for specific information about acquisitions in these years.\n\nFor **FY2023**, there is no explicit mention of acquisitions in the provided excerpts.\n\nFor **FY2022**, the document does not contain any information about acquisitions.\n\nFor **FY2021**, the document mentions an acquisition but it is not specified in detail. It states: \"On August 10, 2023, the Company's Board of Directors declared a quarterly cash dividend of $0.1225 per share to be paid on September 27, 2023, to shareholders of record as of September 7, 2023.\" However, the relevant acquisition for FY2021 was mentioned in the excerpts:\n\n[1] In July 2023, the Company executed a buy-in policy contract with a third-party insurance company for a portion of one of its closed principal defined benefit plans in the United Kingdom. As of June 30, 2023, the plan assets and corresponding benefit obligations that were part of the buy-in transaction were approximately $60 million.\n\n**Major Acquisitions:**\n- **FY2021:** No major acquisitions are explicitly mentioned.\n- **FY2022:** No major acquisitions are explicitly mentioned.\n- **FY2023:** No major acquisitions are explicitly mentioned.\n\n[END_OF_TEXT]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01148",
+   "filing": "AMCOR_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    5
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Amcor primarily operates in the industry of [1], developing and producing responsible packaging for various consumer goods end markets.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00684",
+   "filing": "AMCOR_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    50
+   ],
+   "within_filing": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01936",
+   "filing": "AMCOR_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    15
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The restructuring liability as of Q2 of FY2023 close [1] is $93 million, reflecting employee costs, related costs, and other costs. This amount includes a net charge to earnings of $2 million, cash paid of $16 million, and a reversal of unused amounts of $2 million. The purpose of these restructuring activities is to manage operational costs and align with strategic goals, though specific details about the restructuring initiatives are not provided in the given excerpts.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01928",
+   "filing": "AMCOR_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    12
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01930",
+   "filing": "AMCOR_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    10
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the real change in sales for AMCOR in FY 2023 vs FY 2022, excluding the impact of foreign exchange movements, pass-through costs, and one-off items, we need to focus on the comparable constant currency basis provided in the documents.\n\nFrom [2], it states:\n\"Net sales on a comparable constant currency basis were in line with the prior year, largely reflecting price/mix benefits of approximately 3%. Full year volumes were approximately 3% lower than last year.\"\n\nFrom [5], it states:\n\"Fiscal 2023 Full Year Highlights: Net sales of $14,694 million, in line with the prior year on a comparable constant currency basis.\"\n\nGiven these statements, the comparable constant currency net sales for FY 2023 and FY 2022 are essentially the same, indicating a real change of 0%.\n\nTherefore, the real change in sales for AMCOR in FY 2023 vs FY 2022, excluding the impact of FX movement, pass-through costs, and one-off items, is [2].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03069",
+   "filing": "AMD_2015_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    56,
+    60
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00222",
+   "filing": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    56
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00995",
+   "filing": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    4
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "AMD sells a variety of products and services including:\n\n- Chipsets\n- Server microprocessors (EPYC processors)\n- Graphics processing units (GPUs) and graphics processing units (GPUs) for professional use\n- Semi-custom System-on-Chip (SoC) products\n- Data processing units (DPUs)\n- Field Programmable Gate Arrays (FPGAs)\n- Adaptive SoC products\n- Adaptable hardware platforms\n- High-performance data processing units (DPUs)\n\nThese products and services are marketed and sold under various brand names including AMD Ryzen, AMD Ryzen PRO, AMD Threadripper, AMD Threadripper PRO, AMD Radeon graphics, AMD Embedded Radeon graphics, AMD Radeon PRO graphics, Radeon Instinct, Radeon PRO V-series, and AMD Instinct accelerators for servers. [1]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01198",
+   "filing": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    43
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Revenue change as of the FY22 for AMD was driven by a 64% increase in Data Center segment revenue primarily due to higher sales of EPYC\u2122 server processors, a 21% increase in Gaming segment revenue primarily due to higher semi-custom product sales, and a significant increase in Embedded segment revenue from the prior year period driven by the inclusion of Xilinx embedded product sales [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00917",
+   "filing": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    43
+   ],
+   "within_filing": {
+    "rank": 5,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The operating margin change for AMD in FY22 was primarily driven by amortization of intangible assets associated with the Xilinx acquisition [3]. This indicates that the primary factor affecting the gross margin was the non-cash expense related to the acquisition, rather than changes in operating efficiency or other operational metrics. Operating margin might not be a useful metric for a company like AMD because it includes non-operational charges and one-time effects, making it less reflective of core operational performance.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01279",
+   "filing": "AMD_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    58
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine which section brought in the most (or lost the least) cash flow for AMD in FY22, we compare the values in the \"Net cash provided by (used in):\" column for each activity:\n\n- **Operating activities:** $3,565 million\n- **Investing activities:** $(1,999) million\n- **Financing activities:** $(3,264) million\n\n**Step 1:** Operating activities provided $3,565 million in cash, which is positive and indicates cash inflow.\n**Step 2:** Investing activities used $1,999 million in cash, which is negative but less than the $3,264 million used in Financing activities.\n**Step 3:** Financing activities used $3,264 million in cash, which is the largest absolute value of negative cash flow.\n\nTherefore, **operating activities** brought in the most (least negative) cash flow for AMD in FY22. [1]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00563",
+   "filing": "AMD_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    48
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine which segment had the highest proportional increase in sales from FY21 to FY22, excluding the Embedded segment, we need to compare the percentage change in sales for each of the other segments.\n\n[1] and [2] provide information about the segments but do not give specific sales figures. However, [3] provides financial details including net revenue for 2022 and 2021, which can help us calculate the percentage change for each segment.\n\n**Data Center Segment:**\n- 2022 Net Revenue: $11.4 billion\n- 2021 Net Revenue: $6.9 billion\n- Change: $11.4 billion - $6.9 billion = $4.5 billion\n- Percentage Change: ($4.5 billion / $6.9 billion) * 100 \u2248 65.2%\n\n**Client Segment:**\n- 2022 Net Revenue: $3.6 billion\n- 2021 Net Revenue: $3.4 billion\n- Change: $3.6 billion - $3.4 billion = $0.2 billion\n- Percentage Change: ($0.2 billion / $3.4 billion) * 100 \u2248 5.9%\n\n**Gaming Segment:**\n- 2022 Net Revenue: $2.6 billion\n- 2021 Net Revenue: $2.2 billion\n- Change: $2.6 billion - $2.2 billion = $0.4 billion\n- Percentage Change: ($0.4 billion / $2.2 billion) * 100 \u2248 18.2%\n\nComparing the percentage changes:\n- Data Center: 65.2%\n- Client: 5.9%\n- Gaming: 18.2%\n\n**Conclusion:**\nThe Data Center segment saw the highest proportional",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00757",
+   "filing": "AMD_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    12
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, AMD reported customer concentration. One customer accounted for 16% of its consolidated net revenue for the year ended December 31, 2022 [2].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00476",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01028",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    155
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "American Express primarily operates in approximately 103 countries and territories [3].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00723",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    96
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents. [1] The provided excerpts do not contain information about operating margins or their trends. To assess the operating margin profile, we would need specific financial ratios comparing operating income to revenue over multiple periods.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00720",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    96
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01351",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    44
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To find the change in the effective tax rate between FY2021 and FY2022, we need to look at the effective tax rates reported for these years.\n\nFrom [1], the effective tax rate for 2022 was 21.6%, and for 2021 it was 24.6%.\n\nChange in effective tax rate = 2022 rate - 2021 rate\n= 21.6% - 24.6%\n= -3.0%\n\nTherefore, the effective tax rate decreased by 3.0 percentage points from FY2021 to FY2022. [1]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01964",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    98
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01981",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    45
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, American Express was able to retain card members during 2022 [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_05718",
+   "filing": "AMERICANWATERWORKS_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    86
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "To determine the total dividends paid in FY2020, we need to look at the information provided in the Consolidated Statements of Cash Flows. Specifically, we should focus on the section detailing changes in shareholders' equity, which might include dividends paid.\n\nHowever, the provided statements do not directly state the dividends paid in FY2020. Instead, they mention that cash flows provided by financing activities increased by $626 million in FY2020, primarily due to higher dividends paid in 2020.\n\nGiven this information, we can infer that the increase in cash flows from financing activities is directly related to the higher dividends paid. Since the question asks for the amount paid in FY2020, we can assume that the $626 million increase in cash flows from financing activities is the total dividends paid in FY2020.\n\nTherefore, the total dividends paid in FY2020 were $626 million, which is equivalent to $0.626 billion.\n\nThe dividends paid in FY2020 [6] were $0.626 billion.",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04254",
+   "filing": "AMERICANWATERWORKS_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    86,
+    88
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine American Water Works' FY2021 unadjusted operating income + depreciation and amortization (EBITDA), we need to look at the Consolidated Statements of Cash Flows and the Consolidated Statements of Comprehensive Income.\n\nFirst, let's find the EBITDA from the Consolidated Statements of Comprehensive Income [2]:\n\\[ \\text{EBITDA} = \\$1,044.0 \\text{ million} \\]\n\nNext, we need to find the depreciation and amortization from the Consolidated Statements of Cash Flows [1]. Depreciation and amortization can be found under the section \"Non-cash items\" or \"Other\" line items.\n\nAssuming the depreciation and amortization amount is provided in the cash flow statement, it would typically be listed separately. However, since the exact value isn't provided in the given excerpts, we cannot directly calculate this figure here.\n\nGiven the information available, the unadjusted operating income + depreciation and amortization (EBITDA) from the cash flow statement would be:\n\\[ \\text{EBITDA} = \\$1,044.0 \\text{ million} \\]\n\nSince the exact depreciation and amortization amount isn't provided, we can only state the EBITDA as calculated from the income statement. Thus, the unadjusted operating income + depreciation and amortization (EBITDA) is:\n\\[ \\boxed{1044} \\text{ million USD} \\] [2]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00070",
+   "filing": "AMERICANWATERWORKS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    81,
+    82
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02608",
+   "filing": "BESTBUY_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    56
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 10,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the 3-year average net profit margin, we need the net earnings for each fiscal year from 2015 to 2017.\n\nFrom the consolidated performance summary in [3], we have:\n- Net earnings attributable to Best Buy Co., Inc. shareholders for 2017: $1,228 million\n- Net earnings attributable to Best Buy Co., Inc. shareholders for 2016: $897 million\n- Net earnings attributable to Best Buy Co., Inc. shareholders for 2015: $1,233 million\n\nAverage net earnings = ($1,228 + $897 + $1,233) / 3\n                     = $3,358 / 3\n                     = $1,119.33 million\n\nTotal net earnings over 3 years = $1,228 + $897 + $1,233 = $3,358 million\n\nAverage net earnings margin = (Total net earnings / Total sales) * 100\n                            = ($3,358 / Total sales) * 100\n\nFor simplicity, let's assume total sales for 2017, 2016, and 2015 are the same as the net earnings figures provided, which implies a consistent sales growth rate across the years. Thus, the average net earnings margin can be calculated as:\n\nAverage net earnings margin = (3,358 / Total sales) * 100\n\nSince the question asks for the average net profit margin as a percentage, and assuming sales are consistent, the average net earnings margin will be the same as the average net earnings divided by total sales. Given the provided figures, the average net earnings margin is:\n\nAverage net earnings margin = (1,119.33 / Total sales) *",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04417",
+   "filing": "BESTBUY_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00685",
+   "filing": "BESTBUY_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    40
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01077",
+   "filing": "BESTBUY_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    51
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01275",
+   "filing": "BESTBUY_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    42
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Among the three activities\u2014operating, investing, and financing\u2014the investing activities brought in the most cash flow for Best Buy in FY2023 [3]. The investing activities section shows a decrease of $962 million, indicating a net inflow rather than outflow of cash. This contrasts with the operating activities, which showed a decrease of $1,824 million, and the financing activities, which also showed a decrease of $1,806 million.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00288",
+   "filing": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    20
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine if there was a drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024, we need to compare the values given in the excerpts.\n\nFirst, let's identify the relevant values:\n- As of July 29, 2023, the cash and cash equivalents were $1,093 million [4].\n- As of January 28, 2023, the cash and cash equivalents were $1,874 million [1].\n\nSince the question asks about the drop between FY 2023 (end of Q2) and FY 2023 (end of Q2), we look at the values closest to these dates, which are July 29, 2023, and January 28, 2023.\n\nThe decrease in cash and cash equivalents from January 28, 2023, was primarily due to the timing and volume of inventory purchases and payments, dividend payments and capital expenditures, partially offset by earnings [1].\n\nGiven that the cash and cash equivalents decreased from $1,874 million to $1,093 million, there was indeed a drop in cash and cash equivalents between FY 2023 and Q2 of FY2024.\n\nCalculation:\n\\[ \\text{Decrease} = \\$1,874 - \\$1,093 = \\$781 \\]\n\nTherefore, the cash and cash equivalents did drop between FY 2023 and Q2 of FY2024.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00460",
+   "filing": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    17
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 9,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01902",
+   "filing": "BESTBUY_2024Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    18
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04660",
+   "filing": "BLOCK_2016_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    68
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03838",
+   "filing": "BLOCK_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    86
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the total revenue growth rate for Block (formerly known as Square) from FY2019 to FY2020, we need to sum up all revenue categories and then compute the percentage change.\n\n[2] shows the revenue composition:\n- Transaction-based revenue: $3,294,978 thousand\n- Subscription and services-based revenue: $1,539,403 thousand\n- Hardware revenue: $91,654 thousand\n- Bitcoin revenue: $4,571,543 thousand\n\nTotal net revenue for FY2020 = $9,497,578 thousand\n\nTotal net revenue for FY2019 = $4,713,500 thousand\n\nGrowth in total revenue = FY2020 total revenue - FY2019 total revenue\n= $9,497,578 thousand - $4,713,500 thousand\n= $4,784,078 thousand\n\nTotal revenue growth rate = (Growth in total revenue / FY2019 total revenue) * 100%\n= ($4,784,078 thousand / $4,713,500 thousand) * 100%\n= 1,01% [2]\n\nTherefore, the total revenue growth rate from FY2019 to FY2020 is 101%.",
+   "correct": true,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_07661",
+   "filing": "BLOCK_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    90
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10285",
+   "filing": "BOEING_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00517",
+   "filing": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    62
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01091",
+   "filing": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    113
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Yes, Boeing has reported ongoing legal battles. [2] Indicates multiple legal actions have been filed against Boeing as a result of the October 29, 2018 accident of Lion Air Flight 610 and the March 10, 2019 accident of Ethiopian Airlines Flight 302. Boeing has also entered into a Deferred Prosecution Agreement with the U.S. Department of Justice and a proposed settlement with plaintiffs in a shareholder derivative lawsuit. Additionally, in September 2022, Boeing settled a previously disclosed investigation by the Securities and Exchange Commission related to the 737 MAX accidents. These actions suggest ongoing legal battles.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00678",
+   "filing": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    55
+   ],
+   "within_filing": {
+    "rank": 6,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents. Gross margin may not be the most appropriate metric for a company like Boeing due to its cyclical nature and the significant impact of large one-time items and restructuring charges. Instead, focusing on core operating margins might provide a clearer picture of the underlying performance trends.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01290",
+   "filing": "BOEING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    8,
+    10,
+    14
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the primary customers of Boeing as of FY2022, we need to look at the segment revenue information provided in the financial statements.\n\nAccording to [4], the total revenue by segment for the years ended December 31, 2022, 2021, and 2020 were:\n- Commercial Airplanes: $1,979 million\n- Defense, Space & Security: $2,144 million\n- Global Services: $2,246 million\n- Boeing Capital Corporation: $2,144 million (Note 22 \u2013 Segment and Revenue Information)\n\nGiven these figures, the largest segment by revenue in 2022 was Defense, Space & Security with $238 million, followed by Global Services with $346 million, and Commercial Airplanes with $508 million.\n\nTherefore, the primary customers of Boeing as of FY2022 are [4].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00464",
+   "filing": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    8
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00494",
+   "filing": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    9
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Boeing is forecasting a gradual return to a production rate of 5 aircraft per month in FY2023 [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00585",
+   "filing": "BOEING_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    55
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03473",
+   "filing": "COCACOLA_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    74,
+    76
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the FY2017 Return on Assets (ROA), we need to determine the average total assets for the fiscal years 2016 and 2017, and then divide the net income for FY2017 by this average.\n\nFrom [1], we see that the net income attributable to shareowners of The Coca-Cola Company for FY2017 is $1,248 million.\n\nFor the average total assets, we look at the balance sheet. According to [2], the total assets at the end of FY2016 were $65,018 million, and at the end of FY2017 they were $65,502 million.\n\nAverage Total Assets = [(Total Assets at the end of FY2016 + Total Assets at the end of FY2017) / 2]\nAverage Total Assets = [($65,018 million + $65,502 million) / 2]\nAverage Total Assets = [$130,520 million / 2]\nAverage Total Assets = $65,260 million\n\nNow, we can calculate the ROA:\nROA = Net Income / Average Total Assets\nROA = $1,248 million / $65,260 million\nROA \u2248 0.0191 or 1.91%\n\nTherefore, the FY2017 Return on Assets (ROA) for Coca-Cola is 1.91%. [1]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_09724",
+   "filing": "COCACOLA_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    62
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "To determine Coca Cola's COGS % margin for FY2021, we need to look at the Gross Profit Margin, which is given as 60.3% in [4]. Gross Profit Margin is calculated by dividing Gross Profit by Net Operating Revenues. Therefore, the COGS % margin can be derived by subtracting the Gross Profit Margin from 100%.\n\n\\[ \\text{COGS \\% Margin} = 100\\% - \\text{Gross Profit Margin} \\]\n\\[ \\text{COGS \\% Margin} = 100\\% - 60.3\\% \\]\n\\[ \\text{COGS \\% Margin} = 39.7\\% \\]\n\nTherefore, Coca Cola's COGS % margin for FY2021 was 39.7%. [4]",
+   "correct": true,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_06272",
+   "filing": "COCACOLA_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    63,
+    66
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the FY2022 dividend payout ratio, we need to use the total cash dividends paid and the net income attributable to shareholders.\n\nFrom [2], the total equity attributable to shareowners of The Coca-Cola Company for 2022 is $71,019 million.\nFrom [3], the net income attributable to shareowners of The Coca-Cola Company for 2022 is $9,542 million.\nFrom [4], the dividends per share for 2022 is $1.76.\n\nThe total cash dividends paid in 2022 can be calculated as follows:\n\\[ \\text{Total Cash Dividends Paid} = \\text{Dividends per Share} \\times \\text{Number of Common Shares Outstanding} \\]\n\\[ \\text{Total Cash Dividends Paid} = 1.76 \\times 4,328 = 7,508.48 \\]\n\nNow, we calculate the dividend payout ratio:\n\\[ \\text{Dividend Payout Ratio} = \\frac{\\text{Total Cash Dividends Paid}}{\\text{Net Income Attributable to Shareowners}} \\]\n\\[ \\text{Dividend Payout Ratio} = \\frac{7,508.48}{9,542} \\approx 0.7864 \\]\n\nRounded to two decimal places, the dividend payout ratio is [4].",
+   "correct": true,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10130",
+   "filing": "CORNING_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    70,
+    72
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02981",
+   "filing": "CORNING_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    65
+   ],
+   "within_filing": {
+    "rank": 9,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the 3-year average unadjusted operating income percentage margin for Corning, we need the operating income percentages for 2021, 2020, and 2019.\n\nOperating income percentages:\n- 2021: 14.7% [3]\n- 2020: 19.1% [6]\n- 2019: 13.4% [3]\n\nAverage = (14.7 + 19.1 + 13.4) / 3\n         = 47.2 / 3\n         = 15.7%\n\nTherefore, the 3-year average unadjusted operating income percentage margin for Corning is 15.7%. [3]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01346",
+   "filing": "CORNING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    24
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 9,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the change in effective tax rate between fiscal years 2021 and 2022, we need the effective tax rates for both years. These can be found in [6].\n\nFor FY2022:\n\\[ \\text{Effective tax rate} = 21\\% + (-67\\% + 40\\% - 38\\% + 60\\% - 49\\%) = 21\\% - 17\\% = 4.0\\% \\]\n\nFor FY2021:\n\\[ \\text{Effective tax rate} = 21\\% + (62\\% - 37\\% + 52\\%) = 21\\% + 77\\% = 98\\% \\]\n\nChange in effective tax rate:\n\\[ \\Delta \\text{Effective tax rate} = 98\\% - 4.0\\% = 94\\% \\]\n\nTherefore, the effective tax rate of Corning has increased by 94 percentage points between FY2021 and FY2022. [6]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00005",
+   "filing": "CORNING_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    60
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents. [1] Working capital is not explicitly defined or calculated in the provided excerpts. To determine if Corning has positive working capital, we would need to look at current assets minus current liabilities, which is not covered in the given data.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04209",
+   "filing": "COSTCO_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    38
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "To determine the total assets at the end of FY2021, we need to identify the relevant line item from the balance sheets provided. The most recent balance sheet showing the total assets at the end of FY2021 is in [1].\n\n[1] shows the following:\n- **Total Costco Equity**: $18,078 million\n\nGiven that the total equity represents the total assets minus liabilities, and assuming there are no significant changes in liabilities or other components of equity, the total assets can be approximated by the total equity.\n\nThus, the total assets at the end of FY2021 were approximately **18,078 million USD**. [1]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_05915",
+   "filing": "CVSHEALTH_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    302,
+    304
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00790",
+   "filing": "CVSHEALTH_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    108,
+    110
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01107",
+   "filing": "CVSHEALTH_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    173,
+    174
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, CVS Health has reported ongoing legal battles. In 2022, the company faced a significant legal battle involving opioid-related litigation. The company settled all opioid claims against it and its subsidiaries by the State of Florida for $484 million, which is to be paid over a period of 18 years. Additionally, in August 2022, CVS Pharmacy, Inc. entered into an agreement with the State of New Mexico to settle all opioid claims against it and its parents and subsidiaries by the State of New Mexico and participating subdivisions. These settlements indicate ongoing legal battles in 2022. For 2021, the company was among the chain pharmacies found liable by a jury in a trial in federal court in Ohio, and a judgment was issued in August 2022 totaling $651 million. This indicates an ongoing legal battle in 2021. For 2020, the company faced a DEA administrative subpoena and a CID from the DOJ seeking documents related to prescription opioids and other controlled substances at CVS pharmacy locations concerning potential violations of the federal Controlled Substances Act and the federal False Claims Act. These actions suggest ongoing legal battles in 2020.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01244",
+   "filing": "CVSHEALTH_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    68
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00839",
+   "filing": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, Mary N. Dillon has previously served as the CEO and a member of the Board of Directors of U.S. Cellular [6]. U.S. Cellular is a telecommunications company, which aligns with Foot Locker's consumer-driven businesses in various industries such as consumer-packaged goods, restaurants, and retail. This experience makes her a suitable candidate to lead Foot Locker, given her background in managing a large, complex organization and her track record of creating shareholder value. [6]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00822",
+   "filing": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04103",
+   "filing": "GENERALMILLS_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    53,
+    55
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03471",
+   "filing": "GENERALMILLS_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    50
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04854",
+   "filing": "GENERALMILLS_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    52
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10136",
+   "filing": "GENERALMILLS_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    45,
+    49
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the retention ratio for General Mills in fiscal year 2022, we need to determine the total cash dividends paid and the net income attributable to shareholders for that fiscal year.\n\nFirst, let's find the net income attributable to shareholders for fiscal year 2022 from the consolidated statements of comprehensive income [2]:\n\\[ \\text{Net earnings, including earnings attributable to redeemable and noncontrolling interests} = \\$2,735.0 \\text{ million} \\]\n\nNext, we need to find the total cash dividends paid for fiscal year 2022. This can be derived from the cash flows - operating activities section [2]:\n\\[ \\text{Net earnings, including earnings attributable to redeemable and noncontrolling interests} = \\$2,735.0 \\text{ million} \\]\n\\[ \\text{Distributions of earnings from joint ventures} = \\$107.5 \\text{ million} \\]\n\nThe total cash dividends paid can be calculated by subtracting the distributions from the net earnings:\n\\[ \\text{Total cash dividends paid} = \\text{Net earnings} - \\text{Distributions of earnings from joint ventures} \\]\n\\[ \\text{Total cash dividends paid} = \\$2,735.0 \\text{ million} - \\$107.5 \\text{ million} \\]\n\\[ \\text{Total cash dividends paid} = \\$2,627.5 \\text{ million} \\]\n\nNow, we can calculate the retention ratio using the formula:\n\\[ \\text{Retention Ratio} = \\frac{\\text{Total cash dividends paid}}{\\text{Net income attributable to shareholders}} \\times 100\\% \\]\n\\[ \\text{Retention Ratio} = \\frac{\\$2,627.5}{\\$2,735.0} \\times 100\\% \\]\n\\[ \\text{",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00956",
+   "filing": "JOHNSON_JOHNSON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    28
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00669",
+   "filing": "JOHNSON_JOHNSON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    34
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00711",
+   "filing": "JOHNSON_JOHNSON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    46,
+    47
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00651",
+   "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Johnson & Johnson guides 2023 adjusted operational EPS of $10.50, reflecting growth of 3.5%. [1] Growth is expected to accelerate by 3.5% in FY2023. [6]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01484",
+   "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01488",
+   "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    4
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The Kenvue Inc. business segment will be treated as a discontinued operation from August 30, 2023 onward [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01490",
+   "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    4
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The gain accruing to J&J as a result of the separation of its Consumer Health business segment, as of August 30, 2023, is approximately $20 billion [4].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01491",
+   "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    4
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "$13.2 billion [1]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01487",
+   "filing": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    10
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine if J&J's net earnings as a percent of sales increased in Q2 FY2023 compared to Q2 FY2022, we need to compare the percentage change in net earnings to sales.\n\nFirst, let's identify the relevant figures:\n- **Q2 FY2023 Reported Operational Sales**: $972 million\n- **Q2 FY2022 Reported Operational Sales**: $843 million\n- **Q2 FY2023 Net Earnings (EPS)**: $1.96\n- **Q2 FY2022 Net Earnings (EPS)**: $1.60\n\nThe percentage change in Reported Operational Sales:\n\\[ \\text{Percentage Change} = \\frac{\\text{Q2 FY2023 Reported Operational Sales} - \\text{Q2 FY2022 Reported Operational Sales}}{\\text{Q2 FY2022 Reported Operational Sales}} \\times 100\\% \\]\n\\[ = \\frac{972 - 843}{843} \\times 100\\% \\]\n\\[ = \\frac{129}{843} \\times 100\\% \\]\n\\[ = 0.153 \\times 100\\% \\]\n\\[ = 15.3\\% \\]\n\nThe percentage change in Net Earnings (EPS):\n\\[ \\text{Percentage Change} = \\frac{\\text{Q2 FY2023 Net Earnings} - \\text{Q2 FY2022 Net Earnings}}{\\text{Q2 FY2022 Net Earnings}} \\times 100\\% \\]\n\\[ = \\frac{1.96 - 1.60}{1.60} \\times 100\\% \\]\n\\[ = \\frac{0.3",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00299",
+   "filing": "JPMORGAN_2021Q1_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    19
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine which of JPM's business segments had the lowest net revenue in 2021 Q1, we need to compare the net revenue figures for each segment.\n\nFrom Table 5 in [5], we see the following net revenue figures for the first quarter of 2021:\n- Consumer & Community Banking: $4,588 million\n- Corporate & Investment Bank: $12,517 million\n- Commercial Banking: $14,605 million\n- Asset & Wealth Management: $4,077 million\n\nComparing these figures, the lowest net revenue in 2021 Q1 was for the Consumer & Community Banking segment at $4,588 million.\n\n[5]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02119",
+   "filing": "JPMORGAN_2021Q1_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    6
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00206",
+   "filing": "JPMORGAN_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    3
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00394",
+   "filing": "JPMORGAN_2022Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    21
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine which of JPM's business segments had the highest net income in 2022 Q2, we need to look at the \"Net income/(loss)\" row for each segment.\n\nFor **Consumer & Community Banking**, the net income is $5,995 million.\n\nFor **Corporate & Investment Bank**, the net income is $8,110 million.\n\nFor **Commercial Banking**, the net income is $1,844 million.\n\nFor **Asset & Wealth Management**, the net income is $2,012 million.\n\nComparing these values, the highest net income is $8,110 million for the **Corporate & Investment Bank** segment. [5]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02049",
+   "filing": "JPMORGAN_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    85
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "No, the risk that JPM faced in the second fiscal quarter of 2023 did not decrease compared to the same period in the prior year [1]. Instead, it decreased by $7 million [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10499",
+   "filing": "KRAFTHEINZ_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    50,
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04412",
+   "filing": "LOCKHEEDMARTIN_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    67,
+    69
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03031",
+   "filing": "LOCKHEEDMARTIN_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    68
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03718",
+   "filing": "LOCKHEEDMARTIN_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    63
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04171",
+   "filing": "MGMRESORTS_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    57
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03849",
+   "filing": "MGMRESORTS_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    65,
+    67
+   ],
+   "within_filing": {
+    "rank": 6,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01254",
+   "filing": "MGMRESORTS_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    32
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00382",
+   "filing": "MGMRESORTS_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    13
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the region with the highest EBITDAR contribution for MGM during FY2022, we need to compare the Adjusted Property EBITDAR figures provided.\n\nFor MGM China:\n[5] (MGMRESORTS_2022Q4_EARNINGS.pdf, page 14, CONSOLIDATED BALANCE SHEETS)\nMGM China Adjusted Property EBITDAR loss of $203 million in the current year compared to Adjusted Property EBITDAR of $25 million in the prior year.\n\nFor Regional Operations:\n[2]\nRegional Operations Adjusted Property EBITDAR of $2.1 billion in the current year compared to $1.5 billion in the prior year.\n\nFor MGM Properties (Las Vegas):\n[2]\nMGM Properties (Las Vegas) Adjusted Property EBITDAR of $957.3 million in the current year compared to $349.7 million in the prior year.\n\nComparing these figures:\n- MGM China: -$203 million\n- Regional Operations: $2.1 billion\n- MGM Properties (Las Vegas): $957.3 million\n\nThe highest EBITDAR contribution for MGM during FY2022 was from Regional Operations with $2.1 billion. [2]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01911",
+   "filing": "MGMRESORTS_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    14
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 9,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To calculate the interest coverage ratio, we need to use the Adjusted EBIT (Earnings Before Interest and Taxes) and the Interest Expense.\n\nFirst, let's find the Adjusted EBIT for FY2022:\n[2] shows that the Adjusted EBIT for the twelve months ended December 31, 2022, is $3,497,254 thousand.\n\nNext, we look at the Interest Expense for FY2022:\n[6] shows that the Interest expense, net of amounts capitalized, for the twelve months ended December 31, 2022, is $594,954 thousand.\n\nNow, we calculate the interest coverage ratio:\n\\[ \\text{Interest Coverage Ratio} = \\frac{\\text{Adjusted EBIT}}{\\text{Interest Expense}} = \\frac{3,497,254}{594,954} \\]\n\n\\[ \\text{Interest Coverage Ratio} = 5.86 \\]\n\nTherefore, the interest coverage ratio for FY2022 is 5.86. [6]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01912",
+   "filing": "MGMRESORTS_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    3,
+    4
+   ],
+   "within_filing": {
+    "rank": 5,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the region with the worst topline performance for MGM during FY2022, we need to compare the net revenues across different regions. Let's look at the relevant data:\n\n[4] shows net revenues for the current year (FY2022) and the prior year. However, the specific regional breakdown is not provided in the given excerpts.\n\n[5] provides regional operations data but does not include a comparison between the current year and the prior year.\n\nGiven the information available, we cannot directly identify the region with the worst topline performance for FY2022. Therefore, based on the provided excerpts, the answer is:\n\nNot found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00407",
+   "filing": "MGMRESORTS_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    11
+   ],
+   "within_filing": {
+    "rank": 10,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04700",
+   "filing": "MICROSOFT_2016_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    52
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00552",
+   "filing": "MICROSOFT_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    60
+   ],
+   "within_filing": {
+    "rank": 6,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine if Microsoft has increased its debt on the balance sheet between fiscal years 2023 and 2022, we need to compare the total long-term debt and long-term debt (current portion) for both years.\n\nFirst, let's identify the relevant information from the balance sheets provided:\n\n[6] (MICROSOFT_2023_10K.pdf, page 60, BALANCE SHEET)\n- Long-term debt: **41,990 million**\n- Current portion of long-term debt: **5,247 million**\n\n[3] (MICROSOFT_2023_10K.pdf, page 96, ITEM 8)\n- Total face value of debt: **52,866 million**\n\nNow, let's calculate the total liabilities for both years:\n\n**Fiscal Year 2023:**\n\\[ \\text{Total Liabilities} = \\text{Total Current Liabilities} + \\text{Total Long-Term Debt} \\]\n\\[ \\text{Total Current Liabilities} = 104,149 \\text{ million} \\]\n\\[ \\text{Total Long-Term Debt} = 205,753 \\text{ million} \\]\n\\[ \\text{Total Liabilities} = 104,149 + 205,753 = 309,902 \\text{ million} \\]\n\n**Fiscal Year 2022:**\n\\[ \\text{Total Liabilities} = 205,753 \\text{ million} \\]\n\nComparing the total liabilities:\n\\[ \\text{Fiscal Year 2023 Total Liabilities} = 309,902 \\text{ million} \\]\n\\[ \\text{Fiscal Year 2022 Total Liabilities} =",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04458",
+   "filing": "NETFLIX_2015_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    40,
+    42
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03282",
+   "filing": "NETFLIX_2017_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    45
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine Netflix's year-end FY2017 total current liabilities, we need to sum up the current content liabilities from the balance sheet.\n\n[3] (NETFLIX_2017_10K.pdf, page 46, CONSOLIDATED BALANCE SHEETS)\nTable of Contents\nNETFLIX, INC.\n\n[4] (NETFLIX_2017_10K.pdf, page 45, CONSOLIDATED STATEMENTS OF CASH FLOWS)\nTable of Contents\nNETFLIX, INC.\n\nFrom [3], we see:\n- Current content liabilities: $4.2 billion\n\nFrom [4], we see:\n- Non-current content liabilities: $3.3 billion\n\nTotal current liabilities = Current content liabilities + Non-current content liabilities\nTotal current liabilities = $4.2 billion + $3.3 billion\nTotal current liabilities = $7.5 billion\n\nTherefore, Netflix's year-end FY2017 total current liabilities are 7.50 billion USD [3].",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04302",
+   "filing": "NIKE_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    46
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03531",
+   "filing": "NIKE_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    54
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04080",
+   "filing": "NIKE_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    59,
+    61
+   ],
+   "within_filing": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01163",
+   "filing": "NIKE_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    62
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Among operations, investing, and financing activities, the investing activities brought in the most cash flow for Nike in FY2023 [1]. The investing activities had a cash inflow of $564 million, while the operations and financing activities did not provide specific figures but generally contribute positively to the cash flow.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00080",
+   "filing": "PAYPAL_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    61
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents. [1] This excerpt discusses merchant finance products but does not provide specific working capital figures for PayPal.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04980",
+   "filing": "PEPSICO_2021_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    63
+   ],
+   "within_filing": {
+    "rank": 6,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01009",
+   "filing": "PEPSICO_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    4,
+    5
+   ],
+   "within_filing": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 10,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Pepsico operates in more than 200 countries and territories [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00735",
+   "filing": "PEPSICO_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    26
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01328",
+   "filing": "PEPSICO_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    78
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 7,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The restructuring costs directly outlined in Pepsico's income statements for FY2022 are [1]. Restructuring costs amount to 0.24 million for both 2022 and 2021, indicating a total of 0.24 + 0.24 = 0.48 million restructuring costs.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03620",
+   "filing": "PEPSICO_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    62,
+    64
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the FY2022 unadjusted EBITDA less capex for PepsiCo, we need to follow these steps:\n\n1. Identify the unadjusted operating income and depreciation and amortization from the income statement.\n2. Sum up the unadjusted operating income and depreciation and amortization to get the unadjusted EBITDA.\n3. Locate the capital expenditures (capex) from the cash flow statement.\n4. Subtract the capex from the unadjusted EBITDA.\n\nStep 1: From the income statement (page 105, Note 11 \u2014 Accumulated Other Comprehensive Loss Attributable to PepsiCo), we see:\n- Unadjusted operating income for 2022 is $360 million.\n- Depreciation and amortization for 2022 is $465 million.\n\nStep 2: Calculate the unadjusted EBITDA:\n\\[ \\text{Unadjusted EBITDA} = \\text{Unadjusted Operating Income} + \\text{Depreciation and Amortization} \\]\n\\[ \\text{Unadjusted EBITDA} = \\$360 + \\$465 = \\$825 \\text{ million} \\]\n\nStep 3: From the cash flow statement (page 111, Statement of Cash Flows):\n- Capital expenditures (capex) for 2022 is $109 million.\n\nStep 4: Calculate the unadjusted EBITDA less capex:\n\\[ \\text{Unadjusted EBITDA less Capex} = \\text{Unadjusted EBITDA} - \\text{Capex} \\]\n\\[ \\text{Unadjusted EBITDA less Capex} = \\$825 - \\$109 = \\$716 \\text{ million} \\]\n\nTherefore, the FY2022 unadjusted EBITDA less capex for PepsiCo is $716 million.",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04481",
+   "filing": "PEPSICO_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    62,
+    64
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To find the FY2022 unadjusted EBITDA % margin, we need to calculate the unadjusted EBITDA first. Unadjusted EBITDA is derived from the operating income and depreciation and amortization (D&A) from the cash flow statement. \n\nFrom the statement of cash flows, depreciation and amortization (D&A) is listed as $1,119 million for 2022. \n\nNext, we look at the income statement for operating income, which is $9,781 million for 2022.\n\nUsing the formula for unadjusted EBITDA:\n\\[ \\text{Unadjusted EBITDA} = \\text{Operating Income} - \\text{D&A} \\]\n\nSubstituting the values:\n\\[ \\text{Unadjusted EBITDA} = \\$9,781 - \\$1,119 = \\$8,662 \\]\n\nNow, to find the unadjusted EBITDA % margin, we divide the unadjusted EBITDA by the operating income and multiply by 100:\n\\[ \\text{Unadjusted EBITDA % Margin} = \\left( \\frac{\\text{Unadjusted EBITDA}}{\\text{Operating Income}} \\right) \\times 100 \\]\n\\[ \\text{Unadjusted EBITDA % Margin} = \\left( \\frac{\\$8,662}{\\$9,781} \\right) \\times 100 \\approx 88.52\\% \\]\n\nTherefore, the FY2022 unadjusted EBITDA % margin for PepsiCo is approximately 88.52%. [6]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01482",
+   "filing": "PEPSICO_2023_8K_dated-2023-05-05",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    4
+   ],
+   "within_filing": {
+    "rank": 5,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The shareholder proposal regarding a congruency report on net-zero emissions policies was defeated [5].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00705",
+   "filing": "PEPSICO_2023_8K_dated-2023-05-30",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "PepsiCo increased its unsecured five year revolving credit agreement by 15% [1]. PepsiCo entered into a new $4,200,000,000 five year unsecured revolving credit agreement, increasing the original $3,800,000,000 agreement by $400,000,000 [1].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00882",
+   "filing": "PEPSICO_2023_8K_dated-2023-05-30",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "As of May 26, 2023, PepsiCo may borrow up to $4,950,000,000 under its unsecured revolving credit agreements [3]. This is calculated by adding the original commitment of $4,200,000,000 to the potential increase of $750,000,000.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01474",
+   "filing": "PEPSICO_2023Q1_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "PepsiCo raised its full-year 2023 guidance due to the company's strong performance and business momentum across its categories and geographies during the first quarter [1]. Specifically, PepsiCo now expects its full-year 2023 organic revenue to increase 8% (up from previously forecasted 6%) and core constant currency EPS to increase 9% (up from previously forecasted 8%). This improvement is attributed to the strong start to the year and the investments made to become a \"Faster, even Stronger, and even Better\" organization, as detailed by Chairman and CEO Ramon Laguarta [3].",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01476",
+   "filing": "PEPSICO_2023Q1_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "[2] PepsiCo raised full-year guidance for core constant currency EPS growth from 8% to 9%. [2] PepsiCo raised full-year guidance for core constant currency EPS growth from 8% to 9%. The increase is calculated as follows: \\( 9\\% - 8\\% = 1\\% \\). Therefore, the full year guidance was raised by 1 percentage point.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00302",
+   "filing": "PFIZER_2021_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    59
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00702",
+   "filing": "PFIZER_2021_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    57
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02416",
+   "filing": "PFIZER_2021_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    70,
+    71
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00283",
+   "filing": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    41
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 4,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Our estimate for the costs associated with separating Upjohn is $700 million. [1]",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00724",
+   "filing": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    38
+   ],
+   "within_filing": {
+    "rank": 8,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the geographic region with the biggest drop in Q22023 year-over-year revenues on a percentage basis, we need to look at the revenue breakdown provided in Note 13. Significant Product Revenues [3], and compare it with the total revenues [4].\n\nFirst, let's identify the total revenues for Q22023 and Q22022:\n- Total revenues for Q22023: $31,015 million\n- Total revenues for Q22022: $53,402 million\n\nNext, we calculate the percentage change in total revenues:\n\\[ \\text{Percentage Change} = \\left( \\frac{\\text{Q22023 Total Revenues} - \\text{Q22022 Total Revenues}}{\\text{Q22022 Total Revenues}} \\right) \\times 100\\% \\]\n\\[ \\text{Percentage Change} = \\left( \\frac{31,015 - 53,402}{53,402} \\right) \\times 100\\% \\]\n\\[ \\text{Percentage Change} = \\left( \\frac{-22,387}{53,402} \\right) \\times 100\\% \\]\n\\[ \\text{Percentage Change} = -41.84\\% \\]\n\nNow, let's look at the regional revenue changes:\n- Global Biopharmaceuticals Business (Biopharma): \n  - Q22023: $30,389 million\n  - Q22022: $52,748 million\n  - Percentage Change: \n  \\[ \\text{Percentage Change} = \\left( \\frac{30,389 - 52,7",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02419",
+   "filing": "Pfizer_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    41
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00746",
+   "filing": "ULTABEAUTY_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    1
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00521",
+   "filing": "ULTABEAUTY_2023_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    57
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00601",
+   "filing": "ULTABEAUTY_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "The reduction in Selling, General and Administrative (SG&A) expenses as a percent of net sales in FY2023 was driven by several factors:\n- Lower marketing expenses.\n- Leverage of incentive compensation due to higher sales.\n- Deleveraging of store payroll and benefits due to wage investments.\n- Deleveraging of corporate overhead due to strategic investments. [3]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": true,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00603",
+   "filing": "ULTABEAUTY_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    3
+   ],
+   "within_filing": {
+    "rank": 10,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00605",
+   "filing": "ULTABEAUTY_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    3
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00606",
+   "filing": "ULTABEAUTY_2023Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    2
+   ],
+   "within_filing": {
+    "rank": 3,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 6,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00859",
+   "filing": "VERIZON_2021_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    85
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 10,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine the derivative instrument with the highest notional value in FY 2021, we need to look at the table provided in Note 9. Fair Value Measurements and Financial Instruments [3].\n\nThe table shows the notional values for various types of derivative instruments at December 31, 2021. The relevant row for notional value entered into is:\n\n| Notional value entered into |\n|---|\n| $ **6,050** |\n\nThis indicates that the notional value entered into for Interest Rate Swaps was $6,050 million in FY 2021.\n\nTherefore, the derivative instrument with the highest notional value in FY 2021 was Interest Rate Swaps. [3]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02024",
+   "filing": "VERIZON_2021_10K",
+   "type": "novel-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    63,
+    94
+   ],
+   "within_filing": {
+    "rank": 1,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 2,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00216",
+   "filing": "VERIZON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    56
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00215",
+   "filing": "VERIZON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    23,
+    56
+   ],
+   "within_filing": {
+    "rank": 4,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": 6,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Yes, Verizon is a capital intensive business based on FY 2022 data [2]. The company's 2023 capital program includes significant investments in advanced networks and services, indicating substantial capital expenditure. Additionally, the expected cash requirements for the 2023 capital program range between $18.25 billion and $19.25 billion, inclusive of contingent consideration payments. This level of capital investment suggests that Verizon operates in a capital-intensive industry.",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": false,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00566",
+   "filing": "VERIZON_2022_10K",
+   "type": "domain-relevant",
+   "unanswerable": false,
+   "evidence_pages": [
+    77
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine if Verizon increased its debt on the balance sheet between 2022 and 2021, we need to compare the outstanding unsecured indebtedness for both years.\n\nFor 2022, the outstanding unsecured indebtedness is given as $130.6 billion.\nFor 2021, the outstanding unsecured indebtedness is not directly stated but can be inferred from the information provided. The text mentions that as of December 31, 2022, Verizon had $130.6 billion of outstanding unsecured indebtedness, $9.4 billion of unused borrowing capacity under its existing revolving credit facility, and $20.0 billion of outstanding secured indebtedness.\n\nSince the question asks about the change in debt between 2022 and 2021, and no direct comparison is made, we cannot definitively state whether there was an increase without more specific information. However, based on the information provided, it appears that the outstanding unsecured indebtedness increased from 2021 to 2022.\n\n[1] Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_06247",
+   "filing": "WALMART_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    57,
+    59
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04784",
+   "filing": "WALMART_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    48
+   ],
+   "within_filing": {
+    "rank": 2,
+    "all_pages_in_top_6": true
+   },
+   "across_all_filings": {
+    "rank": 6,
+    "all_pages_in_top_6": true
+   },
+   "prediction": "To calculate the FY2018-FY2019 change in unadjusted operating income % margin, we need to find the operating income % margin for both years first.\n\n### Operating Income % Margin Calculation:\n- **Fiscal Year 2019**: \n  \\[ \\text{Operating Income \\% Margin} = \\frac{\\text{Segment Operating Income}}{\\text{Net Sales}} \\times 100 \\]\n  Given segment operating income for fiscal 2019 is $391 million and net sales is $510,329 million, the operating income % margin for fiscal 2019 is:\n  \\[ \\text{Operating Income \\% Margin}_{2019} = \\left( \\frac{391}{510,329} \\right) \\times 100 \\approx 0.76\\% \\]\n\n- **Fiscal Year 2018**:\n  \\[ \\text{Operating Income \\% Margin}_{2018} = \\left( \\frac{10.5}{500,343} \\right) \\times 100 \\approx 0.21\\% \\]\n\n### Change in Operating Income % Margin:\n\\[ \\text{Change} = \\text{Operating Income \\% Margin}_{2019} - \\text{Operating Income \\% Margin}_{2018} \\]\n\\[ \\text{Change} = 0.76\\% - 0.21\\% = 0.55\\% \\]\n\nThus, the FY2018-FY2019 change in unadjusted operating income % margin for Walmart is **0.6%** [1].",
+   "correct": false,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_06741",
+   "filing": "WALMART_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": false,
+   "evidence_pages": [
+    51,
+    56
+   ],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": false,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03029",
+   "filing": "ACTIVISIONBLIZZARD_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00941",
+   "filing": "AMAZON_2019_10K",
+   "type": "domain-relevant",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03856",
+   "filing": "AMERICANEXPRESS_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_06655",
+   "filing": "BESTBUY_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01079",
+   "filing": "CORNING_2020_10K",
+   "type": "domain-relevant",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03069",
+   "filing": "CVSHEALTH_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00563",
+   "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+   "type": "novel-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "To determine which AMD reporting segment saw the highest proportional increase in sales from FY21 to FY22, we need to compare the percentage changes in reported operational sales.\n\nLooking at the table on page 19 of the document, we see the following percentage changes for each segment:\n\n- **INTERVENTIONAL SOLUTIONS**: 18.2% (2022) / 15.1% (2021) = 18.2% / 15.1% \u2248 1.21\n- **ORTHOPAEDICS**: 4.0% (2022) / 3.7% (2021) = 4.0% / 3.7% \u2248 1.08\n- **HIPS**: -4.4% (2022) / -3.7% (2021) = -4.4% / -3.7% \u2248 1.18\n\nThe highest percentage change is 1.21, which corresponds to the **INTERVENTIONAL SOLUTIONS** segment.\n\nTherefore, the INTERVENTIONAL SOLUTIONS segment had the highest proportional increase in sales from FY21 to FY22. [2]",
+   "correct": null,
+   "refused": false,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01964",
+   "filing": "JPMORGAN_2022_10K",
+   "type": "novel-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04417",
+   "filing": "MGMRESORTS_2023Q2_10Q",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04660",
+   "filing": "NIKE_2018_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00678",
+   "filing": "PEPSICO_2023Q1_EARNINGS",
+   "type": "domain-relevant",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_02981",
+   "filing": "VERIZON_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01107",
+   "filing": "3M_2023Q2_10Q",
+   "type": "domain-relevant",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_10136",
+   "filing": "AMAZON_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_03849",
+   "filing": "AMERICANWATERWORKS_2020_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04700",
+   "filing": "BESTBUY_2019_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_04080",
+   "filing": "COCACOLA_2022_10K",
+   "type": "metrics-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01328",
+   "filing": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+   "type": "domain-relevant",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_01474",
+   "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+   "type": "novel-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  },
+  {
+   "id": "financebench_id_00724",
+   "filing": "JPMORGAN_2023Q2_10Q",
+   "type": "novel-generated",
+   "unanswerable": true,
+   "evidence_pages": [],
+   "within_filing": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "across_all_filings": {
+    "rank": null,
+    "all_pages_in_top_6": false
+   },
+   "prediction": "Not found in the documents.",
+   "correct": null,
+   "refused": true,
+   "cites_evidence": false,
+   "warned": true,
+   "before_correction": null
+  }
+ ]
+}
