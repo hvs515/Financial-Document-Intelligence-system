@@ -102,6 +102,10 @@ def main() -> None:
     parser.add_argument(
         "--no-gradient-checkpointing", action="store_true", help="faster, but needs more GPU memory"
     )
+    parser.add_argument("--save-steps", type=int, help="save every N steps instead of every epoch")
+    parser.add_argument(
+        "--resume", action="store_true", help="continue from the last checkpoint in --output, if any"
+    )
     parser.add_argument("--limit", type=int, help="cap examples per file, for smoke tests")
     parser.add_argument("--seed", type=int, default=13)
     args = parser.parse_args()
@@ -116,6 +120,7 @@ def main() -> None:
         TrainingArguments,
         set_seed,
     )
+    from transformers.trainer_utils import get_last_checkpoint
 
     set_seed(args.seed)
     has_gpu = torch.cuda.is_available()
@@ -154,10 +159,7 @@ def main() -> None:
     model.config.use_cache = False
     checkpointing = has_gpu and not args.no_gradient_checkpointing
     if mode == "qlora":
-        model = prepare_model_for_kbit_training(
-            model,
-            use_gradient_checkpointing=checkpointing,
-            )
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=checkpointing)
     elif checkpointing:
         model.gradient_checkpointing_enable({"use_reentrant": False})
         model.enable_input_require_grads()
@@ -175,6 +177,8 @@ def main() -> None:
     )
     model.print_trainable_parameters()
 
+    # The best epoch can only be picked when saving and evaluating happen together.
+    keep_best = bool(eval_data) and not args.save_steps
     training_args = TrainingArguments(
         output_dir=str(args.output),
         per_device_train_batch_size=args.batch_size,
@@ -187,11 +191,12 @@ def main() -> None:
         lr_scheduler_type="cosine",
         logging_steps=10,
         eval_strategy="epoch" if eval_data else "no",
-        save_strategy="epoch",
+        save_strategy="steps" if args.save_steps else "epoch",
+        save_steps=args.save_steps or 500,
         save_total_limit=2,
-        load_best_model_at_end=bool(eval_data),
-        metric_for_best_model="eval_loss" if eval_data else None,
-        greater_is_better=False if eval_data else None,
+        load_best_model_at_end=keep_best,
+        metric_for_best_model="eval_loss" if keep_best else None,
+        greater_is_better=False if keep_best else None,
         bf16=use_bf16,
         fp16=has_gpu and not use_bf16,
         remove_unused_columns=False,
@@ -205,7 +210,10 @@ def main() -> None:
         eval_dataset=eval_data,
         data_collator=PadCollator(tokenizer.pad_token_id),
     )
-    result = trainer.train()
+    checkpoint = get_last_checkpoint(args.output) if args.resume and args.output.exists() else None
+    if checkpoint:
+        print(f"Resuming from {checkpoint}")
+    result = trainer.train(resume_from_checkpoint=checkpoint)
 
     model.save_pretrained(args.output)
     tokenizer.save_pretrained(args.output)
