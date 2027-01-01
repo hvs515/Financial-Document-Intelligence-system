@@ -25,7 +25,9 @@ class TransformersLLM:
         kwargs: dict = {}
         if torch.cuda.is_available():
             kwargs["device_map"] = "auto"
-            kwargs["dtype"] = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            # A T4 only emulates bf16. Its native fp16 answered 2.6 times faster in a test.
+            native_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
+            kwargs["dtype"] = torch.bfloat16 if native_bf16 else torch.float16
             if load_in_4bit:
                 kwargs["quantization_config"] = BitsAndBytesConfig(
                     load_in_4bit=True,

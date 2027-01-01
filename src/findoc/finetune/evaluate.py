@@ -82,7 +82,9 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=8, help="lower it if memory runs out")
     # Generous on purpose: the base model works step by step, and a cut-off answer would score
     # as wrong, flattering the adapter.
-    parser.add_argument("--max-new-tokens", type=int, default=300)
+    # The base model works step by step. A tight limit would cut it off before its answer and make
+    # the adapter, which answers briefly, look better than it is.
+    parser.add_argument("--max-new-tokens", type=int, default=512)
     parser.add_argument("--out", type=Path, default=Path("outputs/eval.json"))
     args = parser.parse_args()
 
