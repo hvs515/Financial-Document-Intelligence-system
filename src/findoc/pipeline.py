@@ -14,7 +14,11 @@ from .ingest import iter_paths, load_document
 from .llm import LLM, build_llm
 from .models import Answer, Hit
 from .qa import DEFAULT_FIELDS, answer_question, extract_field
+from .search import FileSearch
 from .stores import VectorStore, open_store
+
+# More chunks than a file has, to get the vector score of every one.
+_WHOLE_FILE = 100_000
 
 
 @dataclass
@@ -37,6 +41,7 @@ class Pipeline:
         self._embedder = embedder
         self._llm = llm
         self._store: VectorStore | None = None
+        self._files: dict[str, FileSearch] = {}
 
     @property
     def embedder(self) -> Embedder:
@@ -69,6 +74,7 @@ class Pipeline:
                 else np.empty((0, self.embedder.dim), dtype=np.float32)
             )
             self.store.replace_source(document.source, chunks, vectors)
+            self._files.pop(document.source, None)
             reports.append(
                 IngestReport(
                     source=document.source,
@@ -81,8 +87,20 @@ class Pipeline:
         return reports
 
     def search(self, query: str, k: int | None = None, source: str | None = None) -> list[Hit]:
+        """Search one file with everything there is, or several with vectors only."""
+        k = k or self.settings.top_k
         vector = self.embedder.embed_query(query)
-        return self.store.search(vector, k or self.settings.top_k, source)
+        if source is None:
+            sources = list(self.store.sources())
+            if len(sources) != 1:
+                return self.store.search(vector, k)
+            source = sources[0]
+        scores = {hit.chunk.id: hit for hit in self.store.search(vector, _WHOLE_FILE, source)}
+        if source not in self._files:
+            chunks = sorted((hit.chunk for hit in scores.values()), key=lambda chunk: chunk.page)
+            self._files[source] = FileSearch(chunks)
+        search = self._files[source]
+        return search.search(query, k, np.array([scores[chunk.id].score for chunk in search.chunks]))
 
     def ask(self, question: str, k: int | None = None, source: str | None = None) -> Answer:
         hits = self.search(question, k, source)

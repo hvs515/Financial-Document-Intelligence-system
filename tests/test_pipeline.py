@@ -15,7 +15,8 @@ import pytest
 from findoc import ingest
 from findoc.arithmetic import redo
 from findoc.benchmark import (
-    BM25, evidence, first_hit_rank, grade, make_unanswerable, parse_filing, score_figure,
+    BM25, Dense, InFile, evidence, first_hit_rank, grade, held_out_companies, make_unanswerable,
+    parse_filing, score_figure,
 )
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
@@ -25,6 +26,8 @@ from findoc.llm import OpenAICompatibleLLM, generate_all
 from findoc.models import Chunk, Document, Element, Hit
 from findoc.pipeline import Pipeline
 from findoc.qa import NOT_FOUND, answer_question, check_answer, extract_field, to_answer
+from findoc.search import FileSearch, statements_for, strip_instructions
+from findoc.statements import BALANCE, CASH_FLOW, INCOME, find_statements
 from findoc.stores import FaissStore, QdrantStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -310,6 +313,87 @@ def test_faiss_persists_across_reopen_and_rejects_wrong_dimension(tmp_path):
     assert reopened.search(np.array([1, 0, 0], dtype=np.float32), 1)[0].chunk.text == "a.pdf 0"
     with pytest.raises(ValueError):
         FaissStore(tmp_path, 4)
+
+
+# --- search within a file ---
+
+
+def _page(page: int, text: str, kind: str = "text", section: str = "") -> Chunk:
+    return Chunk(id=f"{page}{kind}{text[:20]}", text=text, source="a.pdf", page=page, kind=kind, section=section)
+
+
+@pytest.fixture
+def filing() -> list[Chunk]:
+    income = "|Net revenue|900|\n|Provision for income taxes|20|\n|Net income|80|\n|Diluted earnings per share|1.1|"
+    return [
+        _page(1, "Consolidated Balance Sheets 4\nConsolidated Statements of Cash Flows 6"),
+        _page(2, "Analysis of Consolidated Statements of Income\nRevenue grew on higher prices.",
+              section="Item 7. Management's Discussion and Analysis"),
+        _page(2, income, "table", "Item 7. Management's Discussion and Analysis"),
+        _page(3, income, "table", "Consolidated Statements of Operations"),
+        # A balance sheet over two pages, with the non-breaking spaces some PDFs use.
+        _page(4, "|Total\xa0current\xa0assets|500|\n|Total\xa0assets|900|", "table", "Consolidated Balance Sheets"),
+        _page(5, "|Total current liabilities|300|\n|Total stockholders’ equity|400|", "table", "Consolidated Balance Sheets"),
+        # A title that the PDF broke apart.
+        _page(6, "Example Company\nConsolidated Statement of Cash Flow s"),
+        _page(6, "|Net cash from operating activities|90|\n|Purchases of property, plant and equipment|(40)|\n"
+                 "|Net cash used in investing activities|(35)|\n|Net cash used in financing activities|(10)|", "table"),
+        *[_page(7, f"The capital of the joint venture is discussed in paragraph {n}.") for n in range(5)],
+    ]
+
+
+def test_statement_pages_are_told_from_pages_that_mention_them(filing):
+    assert find_statements(filing) == {INCOME: [3], BALANCE: [4, 5], CASH_FLOW: [6]}
+    assert find_statements([]) == {INCOME: [], BALANCE: [], CASH_FLOW: []}
+
+
+@pytest.mark.parametrize("question, statements", [
+    ("What was the capex?", [CASH_FLOW]),
+    ("Is the quick ratio healthy?", [BALANCE]),
+    ("What is the inventory turnover ratio?", [BALANCE, INCOME]),
+    ("Going by the balance sheet, what was net income?", [BALANCE]),  # a named statement comes first
+    ("Who is the new chief executive?", []),
+])
+def test_questions_open_the_statements_they_need(question, statements):
+    assert sorted(statements_for(question)[0]) == sorted(statements)
+
+
+def test_instructions_about_the_answer_are_ignored_in_a_search():
+    question = "Assume you are an analyst. What was the capex in FY2018? Round to two decimals."
+    assert strip_instructions(question).split() == "What was the capex in FY2018?".split()
+    assert strip_instructions("Please round it.") == "Please round it."
+
+
+def test_search_finds_a_statement_that_shares_no_word_with_the_question(filing):
+    assert FileSearch(filing).search("What was the capex?", 3)[0].chunk.page == 6
+    # Vectors change the ranking of the rest, but not which statements are opened.
+    vectors = np.array([float(chunk.page == 1) for chunk in filing])
+    assert [hit.chunk.page for hit in FileSearch(filing).search("What was the capex?", 2, vectors)] == [6, 1]
+
+
+def test_questions_about_reasons_open_the_commentary(filing):
+    pages = [hit.chunk.page for hit in FileSearch(filing).search("What drove revenue?", 3)]
+    assert pages == [3, 2, 2] and FileSearch([]).search("What drove revenue?", 3) == []
+
+
+def test_no_page_crowds_out_the_others(filing):
+    pages = [hit.chunk.page for hit in FileSearch(filing).search("capital of the joint venture", 6)]
+    assert pages.count(7) == 2
+
+
+def test_pipeline_searches_a_single_file_in_full_and_several_by_vector(tmp_path, filing):
+    pipeline = Pipeline(Settings(data_dir=tmp_path), embedder=HashEmbedder(), llm=ScriptedLLM(""))
+
+    def store(source, chunks):
+        chunks = [Chunk(**{**chunk.to_dict(), "source": source}) for chunk in chunks]
+        vectors = pipeline.embedder.embed_documents([chunk.embedding_text() for chunk in chunks])
+        pipeline.store.replace_source(source, chunks, vectors)
+
+    store("a.pdf", filing)
+    assert pipeline.search("What was the capex?")[0].chunk.page == 6
+    store("b.pdf", [_page(1, "What was the capex?")])
+    assert pipeline.search("What was the capex?")[0].chunk.source == "b.pdf"
+    assert pipeline.search("What was the capex?", source="a.pdf")[0].chunk.page == 6
 
 
 # --- answers ---
@@ -633,6 +717,18 @@ def test_bm25_ranks_matching_text_first_and_can_be_limited_to_one_file():
     index = BM25([Chunk(id=str(i), text=text, source=source, page=i + 1) for i, (source, text) in enumerate(texts)])
     assert index.search("capital expenditures of 1,577", 3)[0].chunk.page == 1
     assert [hit.chunk.page for hit in index.search("capital expenditures", 5, "b.pdf")] == [3]
+
+
+def test_benchmark_uses_the_search_of_the_pipeline_within_a_file(filing):
+    for across in (BM25(filing), Dense(filing, HashEmbedder())):
+        index = InFile(filing, across)
+        assert index.search("What was the capex?", 3, "a.pdf")[0].chunk.page == 6
+        assert index.search("joint venture", 3) == across.search("joint venture", 3)
+
+
+def test_half_of_the_companies_are_held_out():
+    rows = [{"company": name} for name in ("Delta", "alpha", "Beta", "Gamma", "Beta")]
+    assert held_out_companies(rows) == {"beta", "gamma"}
 
 
 @pytest.mark.parametrize(

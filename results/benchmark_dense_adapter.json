@@ -2,7 +2,8 @@
  "benchmark": "FinanceBench open-source sample",
  "questions": 150,
  "filings": 84,
- "retriever": "BAAI/bge-small-en-v1.5",
+ "retriever": "dense",
+ "embed_model": "BAAI/bge-small-en-v1.5",
  "llm": "Qwen/Qwen2.5-3B-Instruct + outputs/qwen-finqa",
  "settings": {
   "chunk_chars": 1200,
@@ -32,6 +33,19 @@
    "page_hit@6_by_type": {
     "domain-relevant": 0.3,
     "metrics-generated": 0.36,
+    "novel-generated": 0.52
+   }
+  },
+  "within_filing_held_out": {
+   "page_hit@1": 0.217,
+   "page_hit@3": 0.313,
+   "page_hit@6": 0.386,
+   "page_hit@10": 0.458,
+   "all_evidence_pages@6": 0.349,
+   "mrr@10": 0.284,
+   "page_hit@6_by_type": {
+    "domain-relevant": 0.387,
+    "metrics-generated": 0.259,
     "novel-generated": 0.52
    }
   },
@@ -824,6 +838,7 @@
    "id": "financebench_id_03029",
    "filing": "3M_2018_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     60
@@ -847,6 +862,7 @@
    "id": "financebench_id_04672",
    "filing": "3M_2018_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     58
@@ -870,6 +886,7 @@
    "id": "financebench_id_00499",
    "filing": "3M_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     48,
@@ -895,6 +912,7 @@
    "id": "financebench_id_01226",
    "filing": "3M_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     27
@@ -918,6 +936,7 @@
    "id": "financebench_id_01865",
    "filing": "3M_2022_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     25
@@ -941,6 +960,7 @@
    "id": "financebench_id_00807",
    "filing": "3M_2023Q2_10Q",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     5
@@ -964,6 +984,7 @@
    "id": "financebench_id_00941",
    "filing": "3M_2023Q2_10Q",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -987,6 +1008,7 @@
    "id": "financebench_id_01858",
    "filing": "3M_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     62
@@ -1010,6 +1032,7 @@
    "id": "financebench_id_02987",
    "filing": "ACTIVISIONBLIZZARD_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     69,
@@ -1034,6 +1057,7 @@
    "id": "financebench_id_07966",
    "filing": "ACTIVISIONBLIZZARD_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     70,
@@ -1058,6 +1082,7 @@
    "id": "financebench_id_04735",
    "filing": "ADOBE_2015_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     59,
@@ -1082,6 +1107,7 @@
    "id": "financebench_id_07507",
    "filing": "ADOBE_2016_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     62
@@ -1105,6 +1131,7 @@
    "id": "financebench_id_03856",
    "filing": "ADOBE_2017_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     57,
@@ -1129,6 +1156,7 @@
    "id": "financebench_id_00438",
    "filing": "ADOBE_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     54
@@ -1152,6 +1180,7 @@
    "id": "financebench_id_00591",
    "filing": "ADOBE_2022_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     57
@@ -1175,6 +1204,7 @@
    "id": "financebench_id_01319",
    "filing": "AES_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     132
@@ -1198,6 +1228,7 @@
    "id": "financebench_id_00540",
    "filing": "AES_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     130,
@@ -1222,6 +1253,7 @@
    "id": "financebench_id_10420",
    "filing": "AES_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     130,
@@ -1246,6 +1278,7 @@
    "id": "financebench_id_06655",
    "filing": "AMAZON_2017_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     38,
@@ -1270,6 +1303,7 @@
    "id": "financebench_id_08135",
    "filing": "AMAZON_2017_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     38
@@ -1293,6 +1327,7 @@
    "id": "financebench_id_08286",
    "filing": "AMAZON_2019_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     38
@@ -1316,6 +1351,7 @@
    "id": "financebench_id_03882",
    "filing": "AMCOR_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     50
@@ -1339,6 +1375,7 @@
    "id": "financebench_id_01935",
    "filing": "AMCOR_2022_8K_dated-2022-07-01",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -1362,6 +1399,7 @@
    "id": "financebench_id_00799",
    "filing": "AMCOR_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     52
@@ -1385,6 +1423,7 @@
    "id": "financebench_id_01079",
    "filing": "AMCOR_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     64
@@ -1408,6 +1447,7 @@
    "id": "financebench_id_01148",
    "filing": "AMCOR_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     5
@@ -1431,6 +1471,7 @@
    "id": "financebench_id_00684",
    "filing": "AMCOR_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     50
@@ -1454,6 +1495,7 @@
    "id": "financebench_id_01936",
    "filing": "AMCOR_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     15
@@ -1477,6 +1519,7 @@
    "id": "financebench_id_01928",
    "filing": "AMCOR_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     12
@@ -1500,6 +1543,7 @@
    "id": "financebench_id_01930",
    "filing": "AMCOR_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     10
@@ -1523,6 +1567,7 @@
    "id": "financebench_id_03069",
    "filing": "AMD_2015_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     56,
@@ -1547,6 +1592,7 @@
    "id": "financebench_id_00222",
    "filing": "AMD_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     56
@@ -1570,6 +1616,7 @@
    "id": "financebench_id_00995",
    "filing": "AMD_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     4
@@ -1593,6 +1640,7 @@
    "id": "financebench_id_01198",
    "filing": "AMD_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     43
@@ -1616,6 +1664,7 @@
    "id": "financebench_id_00917",
    "filing": "AMD_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     43
@@ -1639,6 +1688,7 @@
    "id": "financebench_id_01279",
    "filing": "AMD_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     58
@@ -1662,6 +1712,7 @@
    "id": "financebench_id_00563",
    "filing": "AMD_2022_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     48
@@ -1685,6 +1736,7 @@
    "id": "financebench_id_00757",
    "filing": "AMD_2022_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     12
@@ -1708,6 +1760,7 @@
    "id": "financebench_id_00476",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -1731,6 +1784,7 @@
    "id": "financebench_id_01028",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     155
@@ -1754,6 +1808,7 @@
    "id": "financebench_id_00723",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     96
@@ -1777,6 +1832,7 @@
    "id": "financebench_id_00720",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     96
@@ -1800,6 +1856,7 @@
    "id": "financebench_id_01351",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     44
@@ -1823,6 +1880,7 @@
    "id": "financebench_id_01964",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     98
@@ -1846,6 +1904,7 @@
    "id": "financebench_id_01981",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     45
@@ -1869,6 +1928,7 @@
    "id": "financebench_id_05718",
    "filing": "AMERICANWATERWORKS_2020_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     86
@@ -1892,6 +1952,7 @@
    "id": "financebench_id_04254",
    "filing": "AMERICANWATERWORKS_2021_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     86,
@@ -1916,6 +1977,7 @@
    "id": "financebench_id_00070",
    "filing": "AMERICANWATERWORKS_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     81,
@@ -1940,6 +2002,7 @@
    "id": "financebench_id_02608",
    "filing": "BESTBUY_2017_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     56
@@ -1963,6 +2026,7 @@
    "id": "financebench_id_04417",
    "filing": "BESTBUY_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     52
@@ -1986,6 +2050,7 @@
    "id": "financebench_id_00685",
    "filing": "BESTBUY_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     40
@@ -2009,6 +2074,7 @@
    "id": "financebench_id_01077",
    "filing": "BESTBUY_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     51
@@ -2032,6 +2098,7 @@
    "id": "financebench_id_01275",
    "filing": "BESTBUY_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     42
@@ -2055,6 +2122,7 @@
    "id": "financebench_id_00288",
    "filing": "BESTBUY_2024Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     20
@@ -2078,6 +2146,7 @@
    "id": "financebench_id_00460",
    "filing": "BESTBUY_2024Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     17
@@ -2101,6 +2170,7 @@
    "id": "financebench_id_01902",
    "filing": "BESTBUY_2024Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     18
@@ -2124,6 +2194,7 @@
    "id": "financebench_id_04660",
    "filing": "BLOCK_2016_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     68
@@ -2147,6 +2218,7 @@
    "id": "financebench_id_03838",
    "filing": "BLOCK_2020_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     86
@@ -2170,6 +2242,7 @@
    "id": "financebench_id_07661",
    "filing": "BLOCK_2020_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     90
@@ -2193,6 +2266,7 @@
    "id": "financebench_id_10285",
    "filing": "BOEING_2018_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     52
@@ -2216,6 +2290,7 @@
    "id": "financebench_id_00517",
    "filing": "BOEING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     62
@@ -2239,6 +2314,7 @@
    "id": "financebench_id_01091",
    "filing": "BOEING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     113
@@ -2262,6 +2338,7 @@
    "id": "financebench_id_00678",
    "filing": "BOEING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     55
@@ -2285,6 +2362,7 @@
    "id": "financebench_id_01290",
    "filing": "BOEING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     8,
@@ -2310,6 +2388,7 @@
    "id": "financebench_id_00464",
    "filing": "BOEING_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     8
@@ -2333,6 +2412,7 @@
    "id": "financebench_id_00494",
    "filing": "BOEING_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     9
@@ -2356,6 +2436,7 @@
    "id": "financebench_id_00585",
    "filing": "BOEING_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     55
@@ -2379,6 +2460,7 @@
    "id": "financebench_id_03473",
    "filing": "COCACOLA_2017_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     74,
@@ -2403,6 +2485,7 @@
    "id": "financebench_id_09724",
    "filing": "COCACOLA_2021_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     62
@@ -2426,6 +2509,7 @@
    "id": "financebench_id_06272",
    "filing": "COCACOLA_2022_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     63,
@@ -2450,6 +2534,7 @@
    "id": "financebench_id_10130",
    "filing": "CORNING_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     70,
@@ -2474,6 +2559,7 @@
    "id": "financebench_id_02981",
    "filing": "CORNING_2021_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     65
@@ -2497,6 +2583,7 @@
    "id": "financebench_id_01346",
    "filing": "CORNING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     24
@@ -2520,6 +2607,7 @@
    "id": "financebench_id_00005",
    "filing": "CORNING_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     60
@@ -2543,6 +2631,7 @@
    "id": "financebench_id_04209",
    "filing": "COSTCO_2021_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     38
@@ -2566,6 +2655,7 @@
    "id": "financebench_id_05915",
    "filing": "CVSHEALTH_2018_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     302,
@@ -2590,6 +2680,7 @@
    "id": "financebench_id_00790",
    "filing": "CVSHEALTH_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     108,
@@ -2614,6 +2705,7 @@
    "id": "financebench_id_01107",
    "filing": "CVSHEALTH_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     173,
@@ -2638,6 +2730,7 @@
    "id": "financebench_id_01244",
    "filing": "CVSHEALTH_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     68
@@ -2661,6 +2754,7 @@
    "id": "financebench_id_00839",
    "filing": "FOOTLOCKER_2022_8K_dated_2022-08-19",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -2684,6 +2778,7 @@
    "id": "financebench_id_00822",
    "filing": "FOOTLOCKER_2022_8K_dated-2022-05-20",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -2707,6 +2802,7 @@
    "id": "financebench_id_04103",
    "filing": "GENERALMILLS_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     53,
@@ -2731,6 +2827,7 @@
    "id": "financebench_id_03471",
    "filing": "GENERALMILLS_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     50
@@ -2754,6 +2851,7 @@
    "id": "financebench_id_04854",
    "filing": "GENERALMILLS_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     52
@@ -2777,6 +2875,7 @@
    "id": "financebench_id_10136",
    "filing": "GENERALMILLS_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     45,
@@ -2801,6 +2900,7 @@
    "id": "financebench_id_00956",
    "filing": "JOHNSON_JOHNSON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     28
@@ -2824,6 +2924,7 @@
    "id": "financebench_id_00669",
    "filing": "JOHNSON_JOHNSON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     34
@@ -2847,6 +2948,7 @@
    "id": "financebench_id_00711",
    "filing": "JOHNSON_JOHNSON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     46,
@@ -2871,6 +2973,7 @@
    "id": "financebench_id_00651",
    "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -2894,6 +2997,7 @@
    "id": "financebench_id_01484",
    "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -2917,6 +3021,7 @@
    "id": "financebench_id_01488",
    "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     4
@@ -2940,6 +3045,7 @@
    "id": "financebench_id_01490",
    "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     4
@@ -2963,6 +3069,7 @@
    "id": "financebench_id_01491",
    "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     4
@@ -2986,6 +3093,7 @@
    "id": "financebench_id_01487",
    "filing": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     10
@@ -3009,6 +3117,7 @@
    "id": "financebench_id_00299",
    "filing": "JPMORGAN_2021Q1_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     19
@@ -3032,6 +3141,7 @@
    "id": "financebench_id_02119",
    "filing": "JPMORGAN_2021Q1_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     6
@@ -3055,6 +3165,7 @@
    "id": "financebench_id_00206",
    "filing": "JPMORGAN_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     3
@@ -3078,6 +3189,7 @@
    "id": "financebench_id_00394",
    "filing": "JPMORGAN_2022Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     21
@@ -3101,6 +3213,7 @@
    "id": "financebench_id_02049",
    "filing": "JPMORGAN_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     85
@@ -3124,6 +3237,7 @@
    "id": "financebench_id_10499",
    "filing": "KRAFTHEINZ_2019_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     50,
@@ -3148,6 +3262,7 @@
    "id": "financebench_id_04412",
    "filing": "LOCKHEEDMARTIN_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     67,
@@ -3172,6 +3287,7 @@
    "id": "financebench_id_03031",
    "filing": "LOCKHEEDMARTIN_2021_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     68
@@ -3195,6 +3311,7 @@
    "id": "financebench_id_03718",
    "filing": "LOCKHEEDMARTIN_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     63
@@ -3218,6 +3335,7 @@
    "id": "financebench_id_04171",
    "filing": "MGMRESORTS_2018_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     57
@@ -3241,6 +3359,7 @@
    "id": "financebench_id_03849",
    "filing": "MGMRESORTS_2020_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     65,
@@ -3265,6 +3384,7 @@
    "id": "financebench_id_01254",
    "filing": "MGMRESORTS_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     32
@@ -3288,6 +3408,7 @@
    "id": "financebench_id_00382",
    "filing": "MGMRESORTS_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     13
@@ -3311,6 +3432,7 @@
    "id": "financebench_id_01911",
    "filing": "MGMRESORTS_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     14
@@ -3334,6 +3456,7 @@
    "id": "financebench_id_01912",
    "filing": "MGMRESORTS_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     3,
@@ -3358,6 +3481,7 @@
    "id": "financebench_id_00407",
    "filing": "MGMRESORTS_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     11
@@ -3381,6 +3505,7 @@
    "id": "financebench_id_04700",
    "filing": "MICROSOFT_2016_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     52
@@ -3404,6 +3529,7 @@
    "id": "financebench_id_00552",
    "filing": "MICROSOFT_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     60
@@ -3427,6 +3553,7 @@
    "id": "financebench_id_04458",
    "filing": "NETFLIX_2015_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     40,
@@ -3451,6 +3578,7 @@
    "id": "financebench_id_03282",
    "filing": "NETFLIX_2017_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     45
@@ -3474,6 +3602,7 @@
    "id": "financebench_id_04302",
    "filing": "NIKE_2018_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     46
@@ -3497,6 +3626,7 @@
    "id": "financebench_id_03531",
    "filing": "NIKE_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     54
@@ -3520,6 +3650,7 @@
    "id": "financebench_id_04080",
    "filing": "NIKE_2021_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     59,
@@ -3544,6 +3675,7 @@
    "id": "financebench_id_01163",
    "filing": "NIKE_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     62
@@ -3567,6 +3699,7 @@
    "id": "financebench_id_00080",
    "filing": "PAYPAL_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     61
@@ -3590,6 +3723,7 @@
    "id": "financebench_id_04980",
    "filing": "PEPSICO_2021_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     63
@@ -3613,6 +3747,7 @@
    "id": "financebench_id_01009",
    "filing": "PEPSICO_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     4,
@@ -3637,6 +3772,7 @@
    "id": "financebench_id_00735",
    "filing": "PEPSICO_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     26
@@ -3660,6 +3796,7 @@
    "id": "financebench_id_01328",
    "filing": "PEPSICO_2022_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     78
@@ -3683,6 +3820,7 @@
    "id": "financebench_id_03620",
    "filing": "PEPSICO_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     62,
@@ -3707,6 +3845,7 @@
    "id": "financebench_id_04481",
    "filing": "PEPSICO_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     62,
@@ -3731,6 +3870,7 @@
    "id": "financebench_id_01482",
    "filing": "PEPSICO_2023_8K_dated-2023-05-05",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     4
@@ -3754,6 +3894,7 @@
    "id": "financebench_id_00705",
    "filing": "PEPSICO_2023_8K_dated-2023-05-30",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -3777,6 +3918,7 @@
    "id": "financebench_id_00882",
    "filing": "PEPSICO_2023_8K_dated-2023-05-30",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -3800,6 +3942,7 @@
    "id": "financebench_id_01474",
    "filing": "PEPSICO_2023Q1_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -3823,6 +3966,7 @@
    "id": "financebench_id_01476",
    "filing": "PEPSICO_2023Q1_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -3846,6 +3990,7 @@
    "id": "financebench_id_00302",
    "filing": "PFIZER_2021_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     59
@@ -3869,6 +4014,7 @@
    "id": "financebench_id_00702",
    "filing": "PFIZER_2021_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     57
@@ -3892,6 +4038,7 @@
    "id": "financebench_id_02416",
    "filing": "PFIZER_2021_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     70,
@@ -3916,6 +4063,7 @@
    "id": "financebench_id_00283",
    "filing": "Pfizer_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     41
@@ -3939,6 +4087,7 @@
    "id": "financebench_id_00724",
    "filing": "Pfizer_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     38
@@ -3962,6 +4111,7 @@
    "id": "financebench_id_02419",
    "filing": "Pfizer_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     41
@@ -3985,6 +4135,7 @@
    "id": "financebench_id_00746",
    "filing": "ULTABEAUTY_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     1
@@ -4008,6 +4159,7 @@
    "id": "financebench_id_00521",
    "filing": "ULTABEAUTY_2023_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     57
@@ -4031,6 +4183,7 @@
    "id": "financebench_id_00601",
    "filing": "ULTABEAUTY_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -4054,6 +4207,7 @@
    "id": "financebench_id_00603",
    "filing": "ULTABEAUTY_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     3
@@ -4077,6 +4231,7 @@
    "id": "financebench_id_00605",
    "filing": "ULTABEAUTY_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     3
@@ -4100,6 +4255,7 @@
    "id": "financebench_id_00606",
    "filing": "ULTABEAUTY_2023Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     2
@@ -4123,6 +4279,7 @@
    "id": "financebench_id_00859",
    "filing": "VERIZON_2021_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     85
@@ -4146,6 +4303,7 @@
    "id": "financebench_id_02024",
    "filing": "VERIZON_2021_10K",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     63,
@@ -4170,6 +4328,7 @@
    "id": "financebench_id_00216",
    "filing": "VERIZON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     56
@@ -4193,6 +4352,7 @@
    "id": "financebench_id_00215",
    "filing": "VERIZON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     23,
@@ -4217,6 +4377,7 @@
    "id": "financebench_id_00566",
    "filing": "VERIZON_2022_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": false,
    "evidence_pages": [
     77
@@ -4240,6 +4401,7 @@
    "id": "financebench_id_06247",
    "filing": "WALMART_2018_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     57,
@@ -4264,6 +4426,7 @@
    "id": "financebench_id_04784",
    "filing": "WALMART_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     48
@@ -4287,6 +4450,7 @@
    "id": "financebench_id_06741",
    "filing": "WALMART_2020_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": false,
    "evidence_pages": [
     51,
@@ -4311,6 +4475,7 @@
    "id": "financebench_id_03029",
    "filing": "ACTIVISIONBLIZZARD_2019_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4332,6 +4497,7 @@
    "id": "financebench_id_00941",
    "filing": "AMAZON_2019_10K",
    "type": "domain-relevant",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4353,6 +4519,7 @@
    "id": "financebench_id_03856",
    "filing": "AMERICANEXPRESS_2022_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4374,6 +4541,7 @@
    "id": "financebench_id_06655",
    "filing": "BESTBUY_2019_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4395,6 +4563,7 @@
    "id": "financebench_id_01079",
    "filing": "CORNING_2020_10K",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4416,6 +4585,7 @@
    "id": "financebench_id_03069",
    "filing": "CVSHEALTH_2018_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4437,6 +4607,7 @@
    "id": "financebench_id_00563",
    "filing": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4458,6 +4629,7 @@
    "id": "financebench_id_01964",
    "filing": "JPMORGAN_2022_10K",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4479,6 +4651,7 @@
    "id": "financebench_id_04417",
    "filing": "MGMRESORTS_2023Q2_10Q",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4500,6 +4673,7 @@
    "id": "financebench_id_04660",
    "filing": "NIKE_2018_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4521,6 +4695,7 @@
    "id": "financebench_id_00678",
    "filing": "PEPSICO_2023Q1_EARNINGS",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4542,6 +4717,7 @@
    "id": "financebench_id_02981",
    "filing": "VERIZON_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4563,6 +4739,7 @@
    "id": "financebench_id_01107",
    "filing": "3M_2023Q2_10Q",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4584,6 +4761,7 @@
    "id": "financebench_id_10136",
    "filing": "AMAZON_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4605,6 +4783,7 @@
    "id": "financebench_id_03849",
    "filing": "AMERICANWATERWORKS_2020_10K",
    "type": "metrics-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4626,6 +4805,7 @@
    "id": "financebench_id_04700",
    "filing": "BESTBUY_2019_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4647,6 +4827,7 @@
    "id": "financebench_id_04080",
    "filing": "COCACOLA_2022_10K",
    "type": "metrics-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4668,6 +4849,7 @@
    "id": "financebench_id_01328",
    "filing": "FOOTLOCKER_2022_8K_dated_2022-08-19",
    "type": "domain-relevant",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4689,6 +4871,7 @@
    "id": "financebench_id_01474",
    "filing": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
    "type": "novel-generated",
+   "held_out": true,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {
@@ -4710,6 +4893,7 @@
    "id": "financebench_id_00724",
    "filing": "JPMORGAN_2023Q2_10Q",
    "type": "novel-generated",
+   "held_out": false,
    "unanswerable": true,
    "evidence_pages": [],
    "within_filing": {

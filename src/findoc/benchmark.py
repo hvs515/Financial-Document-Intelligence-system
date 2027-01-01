@@ -1,7 +1,7 @@
 """Measure retrieval and answers on real filings, using the open-source FinanceBench questions.
 
-    python -m findoc.benchmark --retriever bm25              # retrieval only, no model downloads
-    python -m findoc.benchmark --retriever dense --answers   # the real pipeline, with the LLM
+    python -m findoc.benchmark --retriever keywords   # findoc's search without vectors, so no downloads
+    python -m findoc.benchmark --answers              # the real pipeline, with vectors and the LLM
 
 FinanceBench pairs 84 public filings with 150 questions, each with an answer and evidence pages
 chosen by people. It is licensed CC BY-NC 4.0, so it is downloaded into data/, not copied here.
@@ -13,7 +13,6 @@ import argparse
 import hashlib
 import inspect
 import json
-import math
 import os
 import re
 from collections import Counter, defaultdict
@@ -34,6 +33,7 @@ from .finetune.evaluate import gives_figure
 from .llm import build_llm, generate_all
 from .models import Answer, Chunk, Document, Element, Hit
 from .qa import NOT_FOUND, question_messages, to_answer
+from .search import FileSearch, KeywordIndex
 
 BASE_URL = "https://raw.githubusercontent.com/patronus-ai/financebench/main"
 QUESTIONS = "data/financebench_open_source.jsonl"
@@ -106,6 +106,11 @@ def select_questions(rows: list[dict], docs: int | None) -> list[dict]:
     return [row for row in rows if row["doc_name"] in chosen]
 
 
+def held_out_companies(rows: list[dict]) -> set[str]:
+    """Every second company in the alphabet. The search was tuned on the others, so these are its test."""
+    return set(sorted({row["company"].lower() for row in rows})[1::2])
+
+
 def evidence(row: dict) -> set[tuple[str, int]]:
     """The (file, page) pairs holding the evidence. FinanceBench counts pages from 0."""
     return {(f"{item['doc_name']}.pdf", item["evidence_page_num"] + 1) for item in row["evidence"]}
@@ -151,35 +156,14 @@ class Index:
 
 
 class BM25(Index):
-    """Keyword baseline. A dense retriever that can't beat this isn't earning its cost."""
+    """Keyword baseline. A search that can't beat this isn't earning its cost."""
 
-    def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75) -> None:
+    def __init__(self, chunks: list[Chunk]) -> None:
         super().__init__(chunks)
-        self._k1 = k1
-        self._postings: dict[str, tuple[list[int], list[int]]] = defaultdict(lambda: ([], []))
-        lengths = np.zeros(len(chunks))
-        for index, chunk in enumerate(chunks):
-            words = self._words(chunk.embedding_text())
-            lengths[index] = len(words)
-            for word, count in Counter(words).items():
-                rows, counts = self._postings[word]
-                rows.append(index)
-                counts.append(count)
-        self._norm = k1 * (1 - b + b * lengths / max(lengths.mean(), 1))
-
-    @staticmethod
-    def _words(text: str) -> list[str]:
-        return re.findall(r"[a-z]+|\d[\d,.]*\d|\d", text.lower())
+        self._keywords = KeywordIndex([chunk.embedding_text() for chunk in chunks])
 
     def scores(self, query: str) -> np.ndarray:
-        scores = np.zeros(len(self.chunks))
-        for word in set(self._words(query)):
-            if word not in self._postings:
-                continue
-            rows, counts = map(np.array, self._postings[word])
-            idf = math.log(1 + (len(self.chunks) - len(rows) + 0.5) / (len(rows) + 0.5))
-            scores[rows] += idf * counts * (self._k1 + 1) / (counts + self._norm[rows])
-        return scores
+        return self._keywords.scores(query)
 
 
 class Dense(Index):
@@ -190,6 +174,31 @@ class Dense(Index):
 
     def scores(self, query: str) -> np.ndarray:
         return self._vectors @ self._embedder.embed_query(query)
+
+
+class InFile(Index):
+    """findoc's own search within a file. Across files, it leaves the work to another index."""
+
+    def __init__(self, chunks: list[Chunk], across: Index) -> None:
+        super().__init__(chunks)
+        self._across = across
+        self._files = {
+            source: FileSearch([chunks[row] for row in rows]) for source, rows in self._rows.items()
+        }
+
+    def search(self, query: str, k: int, source: str | None = None) -> list[Hit]:
+        if source not in self._files:
+            return self._across.search(query, k, source)
+        vectors = self._across.scores(query)[self._rows[source]] if isinstance(self._across, Dense) else None
+        return self._files[source].search(query, k, vectors)
+
+
+def build_index(retriever: str, chunks: list[Chunk], settings: Settings) -> Index:
+    if retriever in ("bm25", "keywords"):
+        index: Index = BM25(chunks)
+    else:
+        index = Dense(chunks, SentenceTransformerEmbedder(settings.embed_model))
+    return InFile(chunks, index) if retriever in ("keywords", "hybrid") else index
 
 
 # --- scoring ---
@@ -282,7 +291,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--retriever", choices=["bm25", "dense"], default="dense")
+    parser.add_argument(
+        "--retriever",
+        choices=["bm25", "dense", "keywords", "hybrid"],
+        default="hybrid",
+        help="keyword baseline, vectors alone, or findoc's search without or with vectors (default)",
+    )
     parser.add_argument("--answers", action="store_true", help="also run the configured LLM")
     parser.add_argument("--batch-size", type=int, default=8, help="lower it if memory runs out")
     parser.add_argument("--docs", type=int, help="only the N most-questioned filings, for a quick run")
@@ -294,7 +308,9 @@ def main() -> None:
 
     settings = Settings.from_env()
     with fetch(QUESTIONS, args.cache).open(encoding="utf-8") as handle:
-        rows = select_questions([json.loads(line) for line in handle], args.docs)
+        rows = [json.loads(line) for line in handle]
+    held_out = held_out_companies(rows)
+    rows = select_questions(rows, args.docs)
     names = sorted({row["doc_name"] for row in rows})
 
     chunks: list[Chunk] = []
@@ -316,12 +332,7 @@ def main() -> None:
     figures = sum(filing["figures_in_pdf"] for filing in filings.values())
     lost = sum(filing["figures_lost"] for filing in filings.values())
 
-    index: Index
-    if args.retriever == "dense":
-        index = Dense(chunks, SentenceTransformerEmbedder(settings.embed_model))
-    else:
-        index = BM25(chunks)
-
+    index = build_index(args.retriever, chunks, settings)
     questions = rows + (make_unanswerable(rows, args.unanswerable) if args.answers else [])
     records, shown = [], []
     for row in questions:
@@ -331,6 +342,7 @@ def main() -> None:
             "id": row["financebench_id"],
             "filing": row["doc_name"],
             "type": row["question_type"],
+            "held_out": row["company"].lower() in held_out,
             "unanswerable": unanswerable,
             "evidence_pages": sorted(page for _, page in wanted),
         }
@@ -355,7 +367,8 @@ def main() -> None:
         "benchmark": "FinanceBench open-source sample",
         "questions": len(rows),
         "filings": len(names),
-        "retriever": settings.embed_model if args.retriever == "dense" else "BM25",
+        "retriever": args.retriever,
+        "embed_model": settings.embed_model if args.retriever in ("dense", "hybrid") else None,
         "llm": " + ".join(filter(None, (settings.llm_model, settings.llm_adapter))) if args.answers else None,
         "settings": {
             "chunk_chars": settings.chunk_chars,
@@ -370,8 +383,11 @@ def main() -> None:
             "figures_kept": round(1 - lost / max(figures, 1), 5),
         },
         "retrieval": {
-            setting: summarize_retrieval(records, setting)
-            for setting in ("within_filing", "across_all_filings")
+            "within_filing": summarize_retrieval(records, "within_filing"),
+            "within_filing_held_out": summarize_retrieval(
+                [record for record in records if record["held_out"]], "within_filing"
+            ),
+            "across_all_filings": summarize_retrieval(records, "across_all_filings"),
         },
         "answers": summarize_answers(records) if args.answers else None,
         "parsed_filings": filings,

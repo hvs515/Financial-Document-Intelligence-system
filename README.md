@@ -10,13 +10,13 @@ This is a working prototype, measured on 84 real company filings. It isn't accur
 | OCR | Tesseract | `src/findoc/ingest.py` |
 | LLM | Qwen or Llama, local or over an OpenAI-compatible server | `src/findoc/llm.py`, `qa.py` |
 | Fine-tuning | Hugging Face, PEFT, LoRA/QLoRA | `src/findoc/finetune/` |
-| Retrieval | FAISS or Qdrant, BGE embeddings | `src/findoc/stores.py`, `embedding.py` |
+| Retrieval | Keyword search and statement lookup, with BGE embeddings in FAISS or Qdrant | `src/findoc/search.py`, `statements.py`, `stores.py`, `embedding.py` |
 
 ## How it works
 
 ```
 file -> parse (PDF text and tables, OCR for scans) -> one-page chunks -> embeddings -> vector store
-question -> top excerpts -> LLM -> answer with [n] citations -> checks -> warnings
+question -> statements it needs + keyword and vector search -> top excerpts -> LLM -> answer with [n] citations -> checks -> warnings
 ```
 
 Design choices made for financial documents:
@@ -24,6 +24,8 @@ Design choices made for financial documents:
 - **Chunks never cross a page**, so a citation names an exact page.
 - **Tables keep their headers.** The years above a table stay attached to its figures. A table too big for one chunk is split by row, with the headers repeated.
 - **Figures aren't dropped silently.** If table detection misses a cell, the table is rebuilt from the position of its words.
+- **Financial statements are opened, not searched for.** Most questions about figures are answered by the balance sheet, income statement or cash flow statement. Each file's statement pages are found by title and typical lines, and a question about, say, the quick ratio opens the balance sheet directly.
+- **Questions are put in the words filings use.** "Capex" also searches for "purchases of property, plant and equipment".
 - **Unreadable pages are reported.** A scanned page that can't be read is listed as not indexed, and `ingest` exits with code 2.
 - **Arithmetic is redone in code.** Fine-tuning teaches the model to show its working in one fixed form, which the pipeline then calculates again. If that changes the answer, the CLI also shows what the model wrote.
 - **Answers are checked.** Figures must appear in the excerpts the answer cites, otherwise the CLI warns. This catches some errors, not all: it can't catch the right number from the wrong row of a cited table.
@@ -54,18 +56,19 @@ Each score is accurate to about ±3 points.
 
 The open-source sample of [FinanceBench](https://github.com/patronus-ai/financebench) has 150 questions on 84 public company filings (12,013 pages), with answers and evidence pages chosen by people. It is a hard test: its authors report that GPT-4-Turbo with a retrieval system [failed on 81% of a 150-question sample](https://arxiv.org/abs/2311.11944).
 
-**Retrieval.** How often a page holding the evidence is found:
+**Retrieval.** How often a page that holds the evidence is found within the right filing:
 
-| Retriever | Search in | Top 1 | Top 6 | MRR@10 |
-|---|---|---|---|---|
-| BM25 keyword baseline | The right filing | 11% | 28% | 0.17 |
-| BGE, used here | The right filing | 20% | 39% | 0.27 |
-| BM25 keyword baseline | All 84 filings | 6% | 13% | 0.08 |
-| BGE, used here | All 84 filings | 9% | 18% | 0.13 |
+| Search | Top 1 | Top 6 | Every evidence page in the top 6 |
+|---|---|---|---|
+| BM25 keyword baseline | 10% | 29% | 25% |
+| BGE embeddings alone | 22% | 39% | 35% |
+| **findoc's search, before adding vectors** | **55%** | **78%** | **76%** |
 
-With 150 questions, each percentage is accurate to about ±8 points. In the right filing, BGE's lead is unlikely to be chance (p = 0.01 for the top 6). Across all filings it could be (p = 0.12).
+These scores are for the 83 questions on 16 companies that were held out. The search was tuned on the 67 questions about the other 16, where it finds 85% in the top 6. Each score is accurate to about ±10 points, and the lead over BGE is far too large to be chance (p < 0.001). It finds the page for all 27 held-out questions about a standard metric, for 20 of the 31 about a company's business and for 18 of the other 25.
 
-**Answers.** The model gets the six best excerpts from the right filing. In 52 of the 150 questions the answer is a single figure, which code can score:
+Two things are still open. The pipeline also mixes in BGE's ranking by default, which hasn't been measured yet. And searching all 84 filings at once still uses vectors alone, and finds the page in the top 6 for only 18% of questions, so name the file with `--source`.
+
+**Answers.** These were measured with BGE embeddings alone, before the search above existed, and haven't been repeated yet. The model gets the six best excerpts from the right filing. In 52 of the 150 questions the answer is a single figure, which code can score:
 
 | | Base model | Fine-tuned |
 |---|---|---|
@@ -77,7 +80,7 @@ With 150 questions, each percentage is accurate to about ±8 points. In the righ
 
 **This isn't accurate enough to rely on.** The causes:
 
-- **Retrieval:** for 32 of the 52 questions, no page with the evidence was among the six excerpts. Even when one was, the base model got only 3 of 20 right.
+- **Retrieval:** for 32 of the 52 questions, BGE alone put no page with the evidence among the six excerpts. Even when one was, the base model got only 3 of 20 right.
 - **Training data:** each training example has a single excerpt, and every answer is either a calculation or a refusal. So the fine-tuned model cited only the first excerpt in 59 of its 65 answers, and it calculates even when asked to look a figure up. Use the base model until there is one trained on several excerpts at a time.
 
 The other 98 questions need a reader to judge, so they aren't scored.
@@ -92,7 +95,7 @@ The other 98 questions need a reader to judge, so they aren't scored.
 
 The third fault gave the Management's Discussion section the wrong label in 38 of the 64 10-Ks, usually that of Item 6, because its standard heading was longer than the code allowed. These fixes were made using the same filings, so the parsing figures aren't an independent test.
 
-Reproduce the baseline with `python -m findoc.benchmark --retriever bm25`. Most of the first run goes into parsing, which took about an hour on two CPU cores and would take over three on free Colab. Per-question results for every table here are in [results/](results/).
+Reproduce the search scores with `python -m findoc.benchmark --retriever keywords`, which needs no GPU or model, and the baseline with `--retriever bm25`. Most of the first run goes into parsing, which took about an hour on two CPU cores and would take over three on free Colab. Per-question results for every table here are in [results/](results/).
 
 ## Setup
 
@@ -168,8 +171,9 @@ python -m pytest
 | Area | Status |
 |---|---|
 | PDF text and tables | Measured on 84 real filings |
-| Retrieval with BGE | Better than keyword search on real filings, but finds the evidence page in the top 6 for only 39% of questions |
-| Answers | **Not accurate enough to rely on**, as measured on real filings with Qwen 3B |
+| Search within a file | Finds the evidence page in the top 6 for 78% of questions on held-out companies |
+| Search across files | Vectors only, and weak: 18% |
+| Answers | **Not accurate enough to rely on**, as measured on real filings with Qwen 3B and the older search |
 | QLoRA | Helps on FinQA, but not on real filings |
 | LoRA without a GPU | A 2-step run on CPU works |
 | OCR | Read 42 image-only pages in the real filings, though its accuracy isn't scored; not tried on a noisy scan |
