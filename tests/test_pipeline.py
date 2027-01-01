@@ -14,7 +14,9 @@ import pytest
 
 from findoc import ingest
 from findoc.arithmetic import redo
-from findoc.benchmark import BM25, evidence, first_hit_rank, grade, make_unanswerable, score_figure
+from findoc.benchmark import (
+    BM25, evidence, first_hit_rank, grade, make_unanswerable, parse_filing, score_figure,
+)
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
 from findoc.finetune.evaluate import ask_for_format, is_correct
@@ -598,6 +600,17 @@ def test_unanswerable_questions_name_a_company_the_filing_is_not_about():
     assert [(row["company"], row["doc_name"]) for row in made] == [
         ("3M", "NIKE_2019_10K"), ("Nike", "3M_2018_10K"),
     ]
+
+
+def test_a_parsed_filing_is_reused_until_its_settings_change(sample_pdf, tmp_path, monkeypatch, no_tesseract):
+    (tmp_path / "pdfs").mkdir()
+    (tmp_path / "pdfs" / "filing.pdf").write_bytes(sample_pdf.read_bytes())
+    document = parse_filing("filing", tmp_path, Settings())
+    parsed_again = []
+    monkeypatch.setattr(ingest, "load_document", lambda path, settings: parsed_again.append(path) or document)
+    assert parse_filing("filing", tmp_path, Settings()) == document and not parsed_again
+    parse_filing("filing", tmp_path, Settings(ocr_dpi=99))
+    assert len(parsed_again) == 1
 
 
 def test_bm25_ranks_matching_text_first_and_can_be_limited_to_one_file():

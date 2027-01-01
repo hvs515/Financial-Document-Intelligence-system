@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -25,11 +26,11 @@ import httpx
 import numpy as np
 import pymupdf
 
+from . import ingest
 from .chunking import chunk_document
 from .config import Settings
 from .embedding import Embedder, SentenceTransformerEmbedder
 from .finetune.evaluate import gives_figure
-from .ingest import load_document
 from .llm import build_llm, generate_all
 from .models import Answer, Chunk, Document, Element, Hit
 from .qa import NOT_FOUND, question_messages, to_answer
@@ -63,16 +64,15 @@ def parse_filing(name: str, cache: Path, settings: Settings) -> Document:
 
     Finding tables takes a minute or more on a long 10-K. Chunking is fast, so it isn't cached.
     """
-    here = Path(__file__).parent
-    code = b"".join((here / module).read_bytes() for module in ("ingest.py", "models.py"))
+    code = "".join(map(inspect.getsource, (ingest, Document, Element)))
     options = (settings.ocr_lang, settings.ocr_min_chars, settings.ocr_dpi, version("pymupdf"))
-    key = hashlib.sha1(code + repr(options).encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{code}{options}".encode()).hexdigest()[:12]
     path = cache / "parsed" / f"{name}.{key}.json"
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))["document"]
         elements = [Element(**element) for element in saved["elements"]]
         return Document(saved["source"], elements, saved["skipped_pages"])
-    document = load_document(fetch(f"pdfs/{name}.pdf", cache), settings)
+    document = ingest.load_document(fetch(f"pdfs/{name}.pdf", cache), settings)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"document": asdict(document)}), encoding="utf-8")
     return document
