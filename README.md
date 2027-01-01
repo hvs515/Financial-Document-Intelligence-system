@@ -46,6 +46,7 @@ The model was trained with QLoRA on 2,000 examples from [FinQA](https://github.c
 Each score is accurate to about ±3 points.
 
 - **Training teaches working that code can check.** The fine-tuned model often picks the right figures and then miscalculates. It wrote 47162 / 83659 = 0.5594, for example, when the result is 0.5637. Its working always has the same form, so a calculator in the pipeline can redo it.
+- **Describing that format in the prompt isn't enough.** The base model followed the description in only 1 of its 1,147 answers. Showing it worked examples may do better, but that hasn't been measured yet. Add `--examples data/finetune/train.jsonl` to the `evaluate` command below to try it.
 - **The gain holds on unseen questions.** The first 200 test examples were studied while building that calculator. There, the base model scored 49% and the fine-tuned one 48%, or 55% with the calculator. On the other 963 questions it was 47%, 57% and 65%.
 - **It doesn't carry over to real filings yet.** The next section shows why.
 
