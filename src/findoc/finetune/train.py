@@ -56,6 +56,12 @@ def load_examples(path: Path, tokenizer, max_length: int, limit: int | None = No
 
 
 class PadCollator:
+    """Pad on the left, so that every row ends with its answer.
+
+    Only the answer is scored, so the model can then skip predictions for the prompt. With a
+    vocabulary of 150,000 tokens, those would need more memory than the 4-bit model itself.
+    """
+
     def __init__(self, pad_token_id: int) -> None:
         self.pad_token_id = pad_token_id
 
@@ -64,13 +70,16 @@ class PadCollator:
 
         longest = max(len(item["input_ids"]) for item in batch)
         padding = {"input_ids": self.pad_token_id, "attention_mask": 0, "labels": -100}
-        return {
+        rows = {
             key: torch.tensor(
-                [item[key] + [fill] * (longest - len(item[key])) for item in batch],
+                [[fill] * (longest - len(item[key])) + item[key] for item in batch],
                 dtype=torch.long,
             )
             for key, fill in padding.items()
         }
+        # One extra position, because the last prompt token predicts the first answer token.
+        kept = 1 + max(sum(label != -100 for label in item["labels"]) for item in batch)
+        return {**rows, "labels": rows["labels"][:, -kept:], "logits_to_keep": kept}
 
 
 def main() -> None:
@@ -90,6 +99,9 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--max-length", type=int, default=2048)
+    parser.add_argument(
+        "--no-gradient-checkpointing", action="store_true", help="faster, but needs more GPU memory"
+    )
     parser.add_argument("--limit", type=int, help="cap examples per file, for smoke tests")
     parser.add_argument("--seed", type=int, default=13)
     args = parser.parse_args()
@@ -140,10 +152,14 @@ def main() -> None:
 
     model = AutoModelForCausalLM.from_pretrained(args.model, **load_kwargs)
     model.config.use_cache = False
+    checkpointing = has_gpu and not args.no_gradient_checkpointing
     if mode == "qlora":
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
-    elif has_gpu:
-        model.gradient_checkpointing_enable()
+        model = prepare_model_for_kbit_training(
+            model,
+            use_gradient_checkpointing=checkpointing,
+            )
+    elif checkpointing:
+        model.gradient_checkpointing_enable({"use_reentrant": False})
         model.enable_input_require_grads()
 
     model = get_peft_model(
@@ -178,7 +194,6 @@ def main() -> None:
         greater_is_better=False if eval_data else None,
         bf16=use_bf16,
         fp16=has_gpu and not use_bf16,
-        gradient_checkpointing_kwargs={"use_reentrant": False},
         remove_unused_columns=False,
         report_to="none",
         seed=args.seed,

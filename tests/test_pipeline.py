@@ -474,9 +474,14 @@ def test_training_masks_the_prompt_and_drops_oversized_examples():
     assert all(label != -100 for label in encoded["labels"][3:])
     assert encode_example(Tokenizer(), messages, 3) is None
 
-    batch = PadCollator(0)([encoded, {key: value[:2] for key, value in encoded.items()}])
+    shorter = {key: value[1:] for key, value in encoded.items()}
+    batch = PadCollator(0)([encoded, shorter])
     assert batch["input_ids"].shape == (2, len(encoded["input_ids"]))
-    assert batch["labels"][1, -1] == -100 and batch["attention_mask"][1, -1] == 0
+    assert batch["attention_mask"][1].tolist() == [0] + shorter["attention_mask"]
+    # Labels keep the answer and the prompt token just before it, which predicts its first token.
+    answer = [label for label in encoded["labels"] if label != -100]
+    assert batch["labels"].tolist() == [[-100, *answer]] * 2
+    assert batch["logits_to_keep"] == len(answer) + 1
 
 
 # --- benchmark on real filings ---
