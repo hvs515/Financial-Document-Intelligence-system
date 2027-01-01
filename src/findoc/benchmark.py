@@ -28,7 +28,7 @@ import pymupdf
 from .chunking import chunk_document
 from .config import Settings
 from .embedding import Embedder, SentenceTransformerEmbedder
-from .finetune.evaluate import YEAR_RE
+from .finetune.evaluate import gives_figure
 from .ingest import load_document
 from .llm import build_llm, generate_all
 from .models import Answer, Chunk, Document, Element, Hit
@@ -41,7 +41,6 @@ CUTOFFS = (1, 3, 6, 10)
 # An answer that is only a figure can be scored by a program. Anything else needs a reader.
 _FIGURE_RE = re.compile(r"^-?\$?\d[\d,]*(?:\.\d+)?%?$")
 _NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
-_CITATION_RE = re.compile(r"\[\d+\]")
 
 
 # --- data ---
@@ -205,21 +204,11 @@ def first_hit_rank(places: list[tuple[str, int]], wanted: set[tuple[str, int]]) 
 
 
 def score_figure(prediction: str, gold: str) -> bool:
-    """True when the answer's final number is the gold figure.
-
-    It may be off by 0.5%, or by rounding at the gold figure's precision, and 12% matches 0.12.
-    Years and citations are ignored. So is the sign, because filings print outflows in brackets.
-    """
-    text = YEAR_RE.sub(" ", _CITATION_RE.sub(" ", prediction))
-    numbers = _NUMBER_RE.findall(text)
-    if not numbers:
-        return False
+    """True when the answer gives the gold figure, within 0.5% or its rounding."""
     digits = _NUMBER_RE.search(gold).group().replace(",", "")
-    target, value = float(digits), float(numbers[-1].replace(",", ""))
-    decimals = len(digits.partition(".")[2])
+    target, decimals = float(digits), len(digits.partition(".")[2])
     rounding = 0.5 * 10**-decimals if decimals else 0.0
-    allowed = max(target * 0.005, rounding, 1e-9) * (1 + 1e-9)
-    return any(abs(value * scale - target) <= allowed for scale in (1, 100, 0.01))
+    return gives_figure(prediction, target, max(target * 0.005, rounding, 1e-9) * (1 + 1e-9))
 
 
 def grade(row: dict, answer: Answer) -> dict:

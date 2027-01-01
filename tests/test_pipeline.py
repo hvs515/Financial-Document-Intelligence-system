@@ -522,14 +522,20 @@ def test_training_skips_unchecked_rows_but_the_test_set_keeps_them():
         ("12.0% [1]", "0.12 [1]", True),
         ("1,204.7", "1204.7 [1]", True),
         ("3.9", "3.8 [1]", False),
-        ("It was 3.8, then rose to 9.0", "3.8 [1]", False),  # the final number decides
+        ("It was 3.8 in one year. It then rose to 9.0 [1].", "3.8 [1]", False),  # the last sentence decides
+        ("3.8 + 5.2 = 9, so the answer is 9 [1].", "3.8", False),  # the working doesn't count
+        ("18.75% of the loans exceed a 90% ratio [1].", "0.1875", True),  # any figure in the result does
         ("It fell 2.91% from 2010 to 2011 [1].", "-0.0291", True),  # years don't count
+        ("It was 10.84% as of December 31, 2010 [1].", "0.1084", True),
+        ("It was 10.84% as of December 31, 2010 [1].", "31", False),
+        ("26 / 217 = 11.98%\nSo the share at December 31, 2010 is [5].", "0.1198", True),  # a slip in citing
         ("The plan ends in 2011 [1].", "2011.0", True),  # unless the answer is a year
         ("199 / 1037 = 0.1919, so the answer is 0.1919 [1].", "0.1919", True),  # not the year 1919
         ("The ratio in FY2011 was 0.2027%.", "0.00203", True),
         ("no figure here", "3.8 [1]", False),
         ("yes, it did [1]", "yes [1]", True),
         ("no [1]", "yes [1]", False),
+        ("57.7 < 68.9, so the answer is yes [1].", "yes", True),
         (NOT_FOUND, NOT_FOUND, True),
         ("3.8", NOT_FOUND, False),
     ],

@@ -18,8 +18,18 @@ from ..qa import NOT_FOUND
 
 _NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _CITATION_RE = re.compile(r"\[\d+\]")
-# A year standing alone, and not the digits of 0.1919, $2,015 or 2015.5.
-YEAR_RE = re.compile(r"(?<![\d.,$])(?:\bFY\s?)?(?:19|20)\d\d\b(?![.,]\d)", re.I)
+_MONTH = (
+    r"(?:january|february|march|april|may|june|july|august|september|october|november|december"
+    r"|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b\.?"
+)
+# Digits that belong to a date or a name, and so aren't the figure asked for. A year has to stand
+# alone, which leaves the digits of 0.1919, $2,015 and 2015.5 in place.
+_DATE_RE = re.compile(
+    rf"\b{_MONTH}\s+\d{{1,2}}\b(?![.,]\d|\s?%)"
+    r"|(?<![\d.,$])(?:\bFY\s?)?(?:19|20)\d\d\b(?![.,]\d)"
+    r"|\bQ[1-4]\b|\bS&P\s?500\b",
+    re.IGNORECASE,
+)
 
 # The format that fine-tuning teaches, asked for in words. If asking is enough, training isn't needed.
 FORMAT_RULE = (
@@ -33,29 +43,38 @@ def _numbers(text: str) -> list[float]:
     return [float(match.replace(",", "")) for match in _NUMBER_RE.findall(text)]
 
 
-def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
-    """Score one answer. For numeric gold, the prediction's final number must match.
+def result_of(answer: str) -> str:
+    """The part of an answer that gives its result: what follows "answer is", or else the last
+    sentence with a figure in it."""
+    *_, answer = re.split(r"\banswer is\b", _CITATION_RE.sub(" ", answer), flags=re.IGNORECASE)
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", answer)
+    return next((text for text in reversed(sentences) if _NUMBER_RE.search(_DATE_RE.sub(" ", text))), answer)
 
-    Using the final number stops a long answer from scoring by merely restating a figure. Years
-    don't count, since "fell 2.9% from 2010 to 2011" answers 2.9. FinQA mixes 0.12 and 12%, so the
-    two scales count as the same answer.
+
+def gives_figure(answer: str, target: float, allowed: float) -> bool:
+    """Whether the part of an answer that gives its result holds the target figure.
+
+    Every figure in that part counts. A model that answers in prose may add one, as in "18.75% of the
+    loans exceed a 90% ratio", so taking only the last would favor a model with a fixed form. Signs
+    are ignored, because filings print outflows in brackets, and 12% matches 0.12.
     """
+    result, target = result_of(answer), abs(target)
+    if not 1900 <= target < 2100:
+        result = _DATE_RE.sub(" ", result)
+    return any(
+        abs(abs(value) * scale - target) <= allowed for value in _numbers(result) for scale in (1, 100, 0.01)
+    )
+
+
+def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
+    """Score one answer against a number, "yes", "no" or a refusal."""
     gold = _CITATION_RE.sub("", gold).strip()
-    prediction = _CITATION_RE.sub("", prediction).strip()
     if gold == NOT_FOUND:
         return NOT_FOUND.lower().rstrip(".") in prediction.lower()
-    gold_numbers = _numbers(gold)
-    if not gold_numbers:
-        return prediction.lower().startswith(gold.lower())
-    target = abs(gold_numbers[-1])
-    if not 1900 <= target < 2100:
-        prediction = YEAR_RE.sub(" ", prediction)
-    predicted = _numbers(prediction)
-    if not predicted:
-        return False
-    value = abs(predicted[-1])
-    allowed = max(target * tolerance, 1e-9)
-    return any(abs(value * scale - target) <= allowed for scale in (1, 100, 0.01))
+    if figures := _numbers(gold):
+        return gives_figure(prediction, figures[-1], max(abs(figures[-1]) * tolerance, 1e-9))
+    words = re.findall(r"\b(?:yes|no)\b", f"{result_of(prediction)} {prediction}".lower())
+    return bool(words) and words[0] == gold.lower()
 
 
 def ask_for_format(example: dict) -> dict:
@@ -63,15 +82,14 @@ def ask_for_format(example: dict) -> dict:
     return {**example, "messages": [{**system, "content": system["content"] + FORMAT_RULE}, *rest]}
 
 
-def evaluate(llm, examples: list[dict], max_new_tokens: int, batch_size: int = 8) -> dict:
+def score(examples: list[dict], answers: list[str]) -> dict:
     totals = {
         "answerable": 0, "answerable_correct": 0, "answerable_correct_redone": 0,
         "unanswerable": 0, "unanswerable_refused": 0,
         "cited": 0,
     }
     predictions = []
-    texts = generate_all(llm, [example["messages"][:-1] for example in examples], max_new_tokens, batch_size)
-    for example, prediction in zip(examples, texts):
+    for example, prediction in zip(examples, answers):
         gold = example["gold"]
         redone, _ = redo(prediction)
         correct, correct_redone = is_correct(prediction, gold), is_correct(redone, gold)
@@ -132,7 +150,9 @@ def main() -> None:
         if name in results:
             continue
         llm = TransformersLLM(args.model, adapter, args.load_in_4bit)
-        results[name] = evaluate(llm, rows, args.max_new_tokens, args.batch_size)
+        prompts = [example["messages"][:-1] for example in rows]
+        answers = generate_all(llm, prompts, args.max_new_tokens, args.batch_size)
+        results[name] = score(rows, answers)
         print(name, json.dumps(results[name]["summary"]))
         args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
         del llm
