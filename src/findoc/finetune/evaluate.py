@@ -113,19 +113,24 @@ def main() -> None:
     # the adapter, which answers briefly, look better than it is.
     parser.add_argument("--max-new-tokens", type=int, default=512)
     parser.add_argument("--out", type=Path, default=Path("outputs/eval.json"))
+    parser.add_argument("--resume", action="store_true", help="keep the runs that --out already holds")
     args = parser.parse_args()
 
     with args.test.open(encoding="utf-8") as handle:
         examples = [json.loads(line) for line in handle][args.skip :][: args.limit]
 
     runs = [("base", "", examples)]
-    if args.prompted:
-        runs.append(("prompted", "", [ask_for_format(example) for example in examples]))
     if args.adapter:
         runs.append(("adapter", args.adapter, examples))
+    if args.prompted:
+        runs.append(("prompted", "", [ask_for_format(example) for example in examples]))
     results = {}
+    if args.resume and args.out.exists():
+        results = json.loads(args.out.read_text(encoding="utf-8"))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     for name, adapter, rows in runs:
+        if name in results:
+            continue
         llm = TransformersLLM(args.model, adapter, args.load_in_4bit)
         results[name] = evaluate(llm, rows, args.max_new_tokens, args.batch_size)
         print(name, json.dumps(results[name]["summary"]))

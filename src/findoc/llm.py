@@ -46,11 +46,14 @@ class TransformersLLM:
     def generate(self, messages: list[dict], max_new_tokens: int = 400) -> str:
         return self.generate_batch([messages], max_new_tokens)[0]
 
+    def _prompt(self, messages: list[dict]) -> str:
+        return self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+    def count_tokens(self, messages: list[dict]) -> int:
+        return len(self._tokenizer(self._prompt(messages))["input_ids"])
+
     def generate_batch(self, batch: list[list[dict]], max_new_tokens: int = 400) -> list[str]:
-        prompts = [
-            self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-            for messages in batch
-        ]
+        prompts = [self._prompt(messages) for messages in batch]
         # Pad on the left, so that every answer starts right after its prompt.
         inputs = self._tokenizer(
             prompts, return_tensors="pt", padding=len(prompts) > 1, padding_side="left"
@@ -106,17 +109,20 @@ def build_llm(settings: Settings) -> LLM:
 def generate_all(llm: LLM, prompts: list[list[dict]], max_new_tokens: int, batch_size: int = 8) -> list[str]:
     """Answer many prompts, in batches when the backend can. Evaluation runs need this to be fast.
 
-    Prompts of similar length share a batch to limit padding. The longest go first, so a batch size
-    that doesn't fit in memory fails at once.
+    The longest prompts go first, batch_size at a time, so a size that doesn't fit in memory fails at
+    once. Shorter ones follow in bigger batches that need no more room than the first.
     """
     if not hasattr(llm, "generate_batch"):
         return [llm.generate(messages, max_new_tokens) for messages in prompts]
-    order = sorted(range(len(prompts)), key=lambda i: -sum(len(m["content"]) for m in prompts[i]))
+    sizes = [llm.count_tokens(messages) + max_new_tokens for messages in prompts]
+    order = sorted(range(len(prompts)), key=lambda row: -sizes[row])
     answers = [""] * len(prompts)
-    for start in range(0, len(order), batch_size):
-        rows = order[start : start + batch_size]
+    done = 0
+    while done < len(order):
+        rows = order[done : done + batch_size * sizes[order[0]] // sizes[order[done]]]
         texts = llm.generate_batch([prompts[row] for row in rows], max_new_tokens)
         for row, text in zip(rows, texts):
             answers[row] = text
-        print(f"answered {start + len(rows)}/{len(prompts)}", flush=True)
+        done += len(rows)
+        print(f"answered {done}/{len(prompts)}", flush=True)
     return answers

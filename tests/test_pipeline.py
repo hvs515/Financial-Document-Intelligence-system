@@ -377,7 +377,11 @@ def test_openai_backend_sends_a_deterministic_request():
 
 def test_batched_generation_returns_answers_in_the_order_asked():
     class BatchLLM:
-        sizes: list[int] = []
+        def __init__(self):
+            self.sizes = []
+
+        def count_tokens(self, messages):
+            return len(messages[0]["content"])
 
         def generate_batch(self, batch, max_new_tokens):
             self.sizes.append(len(batch))
@@ -387,6 +391,9 @@ def test_batched_generation_returns_answers_in_the_order_asked():
     llm = BatchLLM()
     assert generate_all(llm, prompts, 5, batch_size=2) == ["BB", "A", "DDDD", "CCC", "EEEEE"]
     assert llm.sizes == [2, 2, 1]
+    llm = BatchLLM()
+    assert generate_all(llm, prompts, 1, batch_size=2) == ["BB", "A", "DDDD", "CCC", "EEEEE"]
+    assert llm.sizes == [2, 3]  # the three shortest take up no more room than the two longest
     assert generate_all(ScriptedLLM("same"), prompts[:2], 5) == ["same", "same"]  # no batch support
 
 
