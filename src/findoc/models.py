@@ -54,3 +54,4 @@ class Answer:
     citations: list[int]  # 1-based indices into hits that the answer cites
     unverified_numbers: list[str]  # numbers in the answer that no excerpt contains
     invalid_citations: list[int] = field(default_factory=list)
+    model_text: str | None = None  # what the model wrote, if its arithmetic had to be corrected

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 
+from .arithmetic import redo
 from .llm import LLM
 from .models import Answer, Hit
 
@@ -92,9 +93,14 @@ def question_messages(question: str, hits: list[Hit]) -> list[dict]:
 
 
 def to_answer(text: str, hits: list[Hit]) -> Answer:
-    """Attach the checks to what the model wrote."""
-    valid, invalid, unverified = check_answer(text, hits)
-    return Answer(text, hits, valid, unverified, invalid)
+    """Redo any arithmetic the model wrote, then attach the checks."""
+    redone, given = redo(text)
+    valid, invalid, unverified = check_answer(redone, hits)
+    if given is not None:
+        # The results were calculated here, so only the figures they started from need a source.
+        needs_source = numbers_in(_CITATION_RE.sub(" ", " ".join(given)))
+        unverified = [number for number in unverified if number in needs_source]
+    return Answer(redone, hits, valid, unverified, invalid, model_text=text if redone != text else None)
 
 
 def answer_question(llm: LLM, question: str, hits: list[Hit], max_new_tokens: int = 400) -> Answer:

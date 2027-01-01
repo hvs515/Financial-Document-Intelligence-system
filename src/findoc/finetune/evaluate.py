@@ -1,7 +1,7 @@
 """Compare the base model with a trained adapter on the same held-out examples.
 
     python -m findoc.finetune.evaluate --model Qwen/Qwen2.5-7B-Instruct \
-        --adapter outputs/qwen-finqa --test data/finetune/test.jsonl --limit 200
+        --adapter outputs/qwen-finqa --test data/finetune/test.jsonl --limit 200 --prompted
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 
+from ..arithmetic import redo
 from ..llm import TransformersLLM, generate_all
 from ..qa import NOT_FOUND
 
@@ -19,6 +20,13 @@ _NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _CITATION_RE = re.compile(r"\[\d+\]")
 # A year standing alone, and not the digits of 0.1919, $2,015 or 2015.5.
 YEAR_RE = re.compile(r"(?<![\d.,$])(?:\bFY\s?)?(?:19|20)\d\d\b(?![.,]\d)", re.I)
+
+# The format that fine-tuning teaches, asked for in words. If asking is enough, training isn't needed.
+FORMAT_RULE = (
+    "\n- When you calculate, write nothing but the steps and the result, in exactly this form: "
+    '"15 - 12 = 3; 3 / 12 = 0.25, so the answer is 25% [1]." Or, when the result is not a percentage: '
+    '"385 + 383 = 768; 768 / 2 = 384, so the answer is 384 [1]."'
+)
 
 
 def _numbers(text: str) -> list[float]:
@@ -50,9 +58,14 @@ def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
     return any(abs(value * scale - target) <= allowed for scale in (1, 100, 0.01))
 
 
+def ask_for_format(example: dict) -> dict:
+    system, *rest = example["messages"]
+    return {**example, "messages": [{**system, "content": system["content"] + FORMAT_RULE}, *rest]}
+
+
 def evaluate(llm, examples: list[dict], max_new_tokens: int, batch_size: int = 8) -> dict:
     totals = {
-        "answerable": 0, "answerable_correct": 0,
+        "answerable": 0, "answerable_correct": 0, "answerable_correct_redone": 0,
         "unanswerable": 0, "unanswerable_refused": 0,
         "cited": 0,
     }
@@ -60,17 +73,23 @@ def evaluate(llm, examples: list[dict], max_new_tokens: int, batch_size: int = 8
     texts = generate_all(llm, [example["messages"][:-1] for example in examples], max_new_tokens, batch_size)
     for example, prediction in zip(examples, texts):
         gold = example["gold"]
-        correct = is_correct(prediction, gold)
+        redone, _ = redo(prediction)
+        correct, correct_redone = is_correct(prediction, gold), is_correct(redone, gold)
         if gold == NOT_FOUND:
             totals["unanswerable"] += 1
             totals["unanswerable_refused"] += correct
         else:
             totals["answerable"] += 1
             totals["answerable_correct"] += correct
+            totals["answerable_correct_redone"] += correct_redone
             totals["cited"] += bool(_CITATION_RE.search(prediction))
         predictions.append({"gold": gold, "prediction": prediction, "correct": correct})
+        if redone != prediction:
+            predictions[-1] |= {"redone": redone, "correct_redone": correct_redone}
     summary = {
         "accuracy": totals["answerable_correct"] / max(totals["answerable"], 1),
+        # The pipeline redoes any arithmetic it can read, so this is the accuracy a user gets.
+        "accuracy_redone": totals["answerable_correct_redone"] / max(totals["answerable"], 1),
         "refusal_rate": totals["unanswerable_refused"] / max(totals["unanswerable"], 1),
         "citation_rate": totals["cited"] / max(totals["answerable"], 1),
         **totals,
@@ -82,8 +101,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--adapter", help="omit to evaluate only the base model")
+    parser.add_argument(
+        "--prompted", action="store_true", help="also ask the base model for the format that training teaches"
+    )
     parser.add_argument("--test", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--skip", type=int, default=0, help="leave out the first N, if already looked at")
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--batch-size", type=int, default=8, help="lower it if memory runs out")
     # The base model works step by step. A tight limit would cut it off before its answer and make
@@ -93,19 +116,22 @@ def main() -> None:
     args = parser.parse_args()
 
     with args.test.open(encoding="utf-8") as handle:
-        examples = [json.loads(line) for line in handle][: args.limit]
+        examples = [json.loads(line) for line in handle][args.skip :][: args.limit]
 
+    runs = [("base", "", examples)]
+    if args.prompted:
+        runs.append(("prompted", "", [ask_for_format(example) for example in examples]))
+    if args.adapter:
+        runs.append(("adapter", args.adapter, examples))
     results = {}
-    runs = [("base", "")] + ([("adapter", args.adapter)] if args.adapter else [])
-    for name, adapter in runs:
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    for name, adapter, rows in runs:
         llm = TransformersLLM(args.model, adapter, args.load_in_4bit)
-        results[name] = evaluate(llm, examples, args.max_new_tokens, args.batch_size)
+        results[name] = evaluate(llm, rows, args.max_new_tokens, args.batch_size)
         print(name, json.dumps(results[name]["summary"]))
+        args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
         del llm
         gc.collect()
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Wrote {args.out}")
 
 

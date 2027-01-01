@@ -11,13 +11,13 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import operator
 import random
 import re
 from pathlib import Path
 
 import httpx
 
+from ..arithmetic import calculate, count_decimals, read_number, show, write_step
 from ..qa import NOT_FOUND, build_messages
 
 # Pinned to a commit, so that the same command always builds the same data.
@@ -25,27 +25,9 @@ SOURCE = "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e5
 SPLITS = {"train": "train", "valid": "dev", "test": "test"}
 LABEL = "filing excerpt"
 
-_OPERATIONS = {
-    "add": ("+", operator.add),
-    "subtract": ("-", operator.sub),
-    "multiply": ("*", operator.mul),
-    "divide": ("/", operator.truediv),
-    "exp": ("^", operator.pow),
-}
-_STEP_RE = re.compile(rf"({'|'.join(_OPERATIONS)})\(([^(),]+), ([^(),]+)\)")
+_SYMBOLS = {"add": "+", "subtract": "-", "multiply": "*", "divide": "/", "exp": "^"}
+_STEP_RE = re.compile(rf"({'|'.join(_SYMBOLS)})\(([^(),]+), ([^(),]+)\)")
 _NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
-
-
-def _show(value: float, decimals: int | None = None) -> str:
-    """Write a number without float noise, to four significant digits unless told otherwise."""
-    if decimals is None:
-        decimals = max(0, 3 - math.floor(math.log10(abs(value)))) if value else 0
-    text = f"{value:.{decimals}f}"
-    return text.rstrip("0").rstrip(".") if "." in text else text
-
-
-def _decimals(text: str) -> int:
-    return len(text.rstrip("%").partition(".")[2]) + 2 * text.endswith("%")
 
 
 def work_out(program: str) -> tuple[str, float] | None:
@@ -64,19 +46,16 @@ def work_out(program: str) -> tuple[str, float] | None:
         if raw.startswith("#"):
             return results[int(raw[1:])]
         text = raw.replace("const_m", "-").replace("const_", "")
-        return text, float(text.rstrip("%")) / (100 if text.endswith("%") else 1)
+        return text, read_number(text)
 
     for name, first, second in steps:
-        symbol, calculate = _OPERATIONS[name]
         try:
-            (left, a), (right, b) = operand(first), operand(second)
-            value = float(calculate(a, b))
-            exact = name in ("add", "subtract")
-            shown = _show(value, max(_decimals(left), _decimals(right)) if exact else None)
+            left, right = operand(first), operand(second)
+            shown, value = calculate(left, _SYMBOLS[name], right)
         except (ValueError, IndexError, ArithmeticError, TypeError):
             return None
         results.append((shown, value))
-        lines.append(f"{left} {symbol} {f'({right})' if right.startswith('-') else right} = {shown}")
+        lines.append(write_step(left[0], _SYMBOLS[name], right[0], shown))
     return "; ".join(lines), results[-1][1]
 
 
@@ -86,7 +65,7 @@ def _agree(value: float, written: str) -> bool:
     if not match:
         return True  # nothing to compare with
     figure = float(match.group().replace(",", ""))
-    rounding = 0.5 * 10 ** -_decimals(match.group())
+    rounding = 0.5 * 10 ** -count_decimals(match.group())
     return any(abs(abs(value) * scale - figure) <= max(rounding, 0.01 * figure) for scale in (1, 100, 0.01))
 
 
@@ -98,12 +77,12 @@ def write_answer(qa: dict) -> str | None:
     working, value = worked
     if not math.isclose(value, qa["exe_ans"], rel_tol=1e-3, abs_tol=2e-5) or not _agree(value, qa["answer"]):
         return None
-    result = _show(value)
+    result = show(value)
     if "%" in qa["answer"]:
         # Annotators write 0.25 as 25%, but some programs already multiply by 100.
         figure = float(_NUMBER_RE.search(qa["answer"]).group().replace(",", ""))
         is_share = abs(abs(value) * 100 - figure) < abs(abs(value) - figure)
-        result = f"{_show(value * 100 if is_share else value)}%"
+        result = f"{show(value * 100 if is_share else value)}%"
     return f"{working}, so the answer is {result} [1]."
 
 

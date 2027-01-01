@@ -13,10 +13,11 @@ import numpy as np
 import pytest
 
 from findoc import ingest
+from findoc.arithmetic import redo
 from findoc.benchmark import BM25, evidence, first_hit_rank, grade, make_unanswerable, score_figure
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
-from findoc.finetune.evaluate import is_correct
+from findoc.finetune.evaluate import ask_for_format, is_correct
 from findoc.finetune.prepare import convert, work_out, write_answer
 from findoc.llm import OpenAICompatibleLLM, generate_all
 from findoc.models import Chunk, Document, Element, Hit
@@ -421,6 +422,54 @@ def test_finqa_programs_become_written_arithmetic():
     assert work_out("multiply(200, 12.5%)") == ("200 * 12.5% = 25", 25.0)
     for unusable in ("table_average(net income ( loss ), none)", "greater(3, 2)", "divide(1, const_0)", "add(#4, 1)"):
         assert work_out(unusable) is None
+
+
+@pytest.mark.parametrize("written, redone", [
+    ("47162 / 83659 = 0.5594, so the answer is 55.94% [1].",
+     "47162 / 83659 = 0.5637, so the answer is 56.37% [1]."),
+    # A corrected result is carried into the steps that use it.
+    ("6569200 * 4.55 = 29847580; 29847580 / 1000000 = 2.985, so the answer is 2.985 [1].",
+     "6569200 * 4.55 = 29889860; 29889860 / 1000000 = 29.89, so the answer is 29.89 [1]."),
+    ("7 / 5 = 1, so the answer is 1 [1].", "7 / 5 = 1.4, so the answer is 1.4 [1]."),
+])
+def test_redo_corrects_written_arithmetic(written, redone):
+    assert redo(written)[0] == redone
+
+
+@pytest.mark.parametrize("text", [
+    "15 - 12 = 3; 3 / 12 = 0.25, so the answer is 25% [1].",
+    "3 / 7 = 0.43, so the answer is 43% [1].",  # right to the precision it shows
+    "1.8 * 64.2 = 115.56, so the answer is 115.56 [1].",
+    "Revenue rose from 12 to 15, which is 26% [1].",  # not in the fixed form
+    "19 / 19 + 57 = 0.25, so the answer is 25% [1].",
+    "10 / 4 = 2.6, so the answer is 99 [1].",  # not the result of its own working
+    "10 / 0 = 5, so the answer is 5 [1].",
+    NOT_FOUND,
+])
+def test_redo_leaves_everything_else_alone(text):
+    assert redo(text)[0] == text
+
+
+def test_the_prompted_format_is_one_the_calculator_reads():
+    plain = {"messages": [{"role": "system", "content": "Rules:"}, {"role": "user", "content": "?"}]}
+    prompted = ask_for_format(plain)["messages"]
+    examples = re.findall(r'"([^"]+)"', prompted[0]["content"])
+    assert len(examples) == 2
+    for text in examples:
+        redone, figures = redo(text)
+        assert redone == text and figures
+    assert prompted[1] == plain["messages"][1] and plain["messages"][0]["content"] == "Rules:"
+
+
+def test_answers_are_recalculated_before_they_are_checked():
+    hits = [_hit("Long-term debt 47,162. Total obligations 83,659.")]
+    answer = to_answer("47162 / 83659 = 0.5594, so the answer is 55.94% [1].", hits)
+    assert "56.37%" in answer.text and "55.94%" in answer.model_text and answer.citations == [1]
+    # A calculated number needs no source, but each figure behind it does.
+    assert answer.unverified_numbers == []
+    assert to_answer("47162 / 99 = 476.4, so the answer is 476.4 [1].", hits).unverified_numbers == ["99"]
+    assert to_answer("10 - 5 = 5, so the answer is 5 [1].", hits).unverified_numbers == ["10", "5"]
+    assert to_answer("10 / 4 = 2.6, so the answer is 99 [1].", hits).unverified_numbers == ["10", "2.6", "4", "99"]
 
 
 def test_training_answers_show_their_working_and_distrust_bad_labels():

@@ -233,6 +233,7 @@ def grade(row: dict, answer: Answer) -> dict:
         "refused": NOT_FOUND.lower().rstrip(".") in answer.text.lower(),
         "cites_evidence": bool(cited & wanted),
         "warned": bool(not answer.citations or answer.invalid_citations or answer.unverified_numbers),
+        "before_correction": answer.model_text,
     }
 
 
@@ -266,6 +267,7 @@ def summarize_answers(records: list[dict]) -> dict:
         "figure_questions": len(figures),
         "figure_accuracy": _share([r["correct"] for r in figures]),
         "questions_needing_a_reader": len(answerable) - len(figures),
+        "arithmetic_corrected": sum(bool(r["before_correction"]) for r in answerable),
         "cites_an_evidence_page": _share([r["cites_evidence"] for r in answerable]),
         "answerable_but_refused": _share([r["refused"] for r in answerable]),
         "unanswerable_questions": len(records) - len(answerable),

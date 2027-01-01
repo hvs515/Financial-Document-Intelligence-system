@@ -60,6 +60,8 @@ def _cmd_ask(pipeline: Pipeline, args: argparse.Namespace) -> int:
         print("WARNING: the answer cites no source.")
     if answer.invalid_citations:
         print(f"WARNING: citations to excerpts that do not exist: {answer.invalid_citations}")
+    if answer.model_text:
+        print(f"Note: the arithmetic was corrected. The model wrote: {answer.model_text}")
     if answer.unverified_numbers:
         print(
             "WARNING: numbers not found verbatim in the cited sources (a calculation or an error): "
