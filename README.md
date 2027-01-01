@@ -111,7 +111,7 @@ python -m findoc.finetune.evaluate --load-in-4bit --model Qwen/Qwen2.5-7B-Instru
 
 Keep an adapter only if `evaluate` shows it beating the base model on accuracy, refusal rate and citation rate.
 
-Training data is FinQA, from the `ChanceFocus/flare-finqa` mirror. That mirror lists no license, so check the original FinQA terms before any commercial use.
+Training data is [FinQA](https://github.com/czyssrs/FinQA) (MIT license). Training answers show their calculation, as the prompt asks. An example is used only if its calculation reproduces FinQA's result and agrees with the annotator's answer, which leaves 88% of the training set. The test set keeps every question.
 
 At the default 2,048-token limit, 98.2% of a 1,500-example sample fits. Longer examples are dropped, not truncated.
 

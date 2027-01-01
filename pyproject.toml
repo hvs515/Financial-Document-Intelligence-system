@@ -21,7 +21,7 @@ dependencies = [
 qdrant = ["qdrant-client>=1.12"]
 office = ["unstructured[docx]"]
 llm = ["torch", "transformers>=5.0", "accelerate"]
-finetune = ["torch", "transformers>=5.0", "accelerate", "peft>=0.12", "datasets"]
+finetune = ["torch", "transformers>=5.0", "accelerate", "peft>=0.12"]
 qlora = ["bitsandbytes"]
 dev = ["pytest"]
 

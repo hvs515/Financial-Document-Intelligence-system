@@ -17,6 +17,8 @@ from ..qa import NOT_FOUND
 
 _NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _CITATION_RE = re.compile(r"\[\d+\]")
+# A year standing alone, and not the digits of 0.1919, $2,015 or 2015.5.
+YEAR_RE = re.compile(r"(?<![\d.,$])(?:\bFY\s?)?(?:19|20)\d\d\b(?![.,]\d)", re.I)
 
 
 def _numbers(text: str) -> list[float]:
@@ -26,8 +28,9 @@ def _numbers(text: str) -> list[float]:
 def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
     """Score one answer. For numeric gold, the prediction's final number must match.
 
-    Using the final number stops a long answer from scoring by merely restating a figure.
-    FinQA mixes 0.12 and 12%, so the two scales count as the same answer.
+    Using the final number stops a long answer from scoring by merely restating a figure. Years
+    don't count, since "fell 2.9% from 2010 to 2011" answers 2.9. FinQA mixes 0.12 and 12%, so the
+    two scales count as the same answer.
     """
     gold = _CITATION_RE.sub("", gold).strip()
     prediction = _CITATION_RE.sub("", prediction).strip()
@@ -36,10 +39,13 @@ def is_correct(prediction: str, gold: str, tolerance: float = 0.005) -> bool:
     gold_numbers = _numbers(gold)
     if not gold_numbers:
         return prediction.lower().startswith(gold.lower())
+    target = abs(gold_numbers[-1])
+    if not 1900 <= target < 2100:
+        prediction = YEAR_RE.sub(" ", prediction)
     predicted = _numbers(prediction)
     if not predicted:
         return False
-    target, value = abs(gold_numbers[-1]), abs(predicted[-1])
+    value = abs(predicted[-1])
     allowed = max(target * tolerance, 1e-9)
     return any(abs(value * scale - target) <= allowed for scale in (1, 100, 0.01))
 
@@ -53,7 +59,7 @@ def evaluate(llm, examples: list[dict], max_new_tokens: int, batch_size: int = 8
     predictions = []
     texts = generate_all(llm, [example["messages"][:-1] for example in examples], max_new_tokens, batch_size)
     for example, prediction in zip(examples, texts):
-        gold = example["messages"][-1]["content"]
+        gold = example["gold"]
         correct = is_correct(prediction, gold)
         if gold == NOT_FOUND:
             totals["unanswerable"] += 1
@@ -80,8 +86,6 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=200)
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--batch-size", type=int, default=8, help="lower it if memory runs out")
-    # Generous on purpose: the base model works step by step, and a cut-off answer would score
-    # as wrong, flattering the adapter.
     # The base model works step by step. A tight limit would cut it off before its answer and make
     # the adapter, which answers briefly, look better than it is.
     parser.add_argument("--max-new-tokens", type=int, default=512)

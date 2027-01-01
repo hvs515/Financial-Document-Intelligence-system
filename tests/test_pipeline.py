@@ -17,7 +17,7 @@ from findoc.benchmark import BM25, evidence, first_hit_rank, grade, make_unanswe
 from findoc.chunking import _split_prose, _split_table, chunk_document
 from findoc.config import Settings
 from findoc.finetune.evaluate import is_correct
-from findoc.finetune.prepare import convert, parse_query
+from findoc.finetune.prepare import convert, work_out, write_answer
 from findoc.llm import OpenAICompatibleLLM, generate_all
 from findoc.models import Chunk, Document, Element, Hit
 from findoc.pipeline import Pipeline
@@ -408,32 +408,55 @@ def test_pipeline_end_to_end_with_stub_models(sample_pdf, tmp_path, no_tesseract
 # --- fine-tuning data and scoring ---
 
 
-def _finqa_row(question: str, context: str, answer: str) -> dict:
-    query = (
-        "Please answer the given financial question based on the context.\n"
-        f"Context: {context}\nQuestion: {question}\nAnswer:"
+def _finqa_row(question: str, program: str, result: float, answer: str, text: str = "Context.") -> dict:
+    qa = {"question": question, "program": program, "exe_ans": result, "answer": answer}
+    return {"pre_text": [text], "table": [["", "2018"], ["revenue", "15"]], "post_text": ["."], "qa": qa}
+
+
+def test_finqa_programs_become_written_arithmetic():
+    assert work_out("subtract(959.2, 991.1), divide(#0, 991.1)") == (
+        "959.2 - 991.1 = -31.9; -31.9 / 991.1 = -0.03219", pytest.approx(-0.032187, abs=1e-6),
     )
-    return {"id": "x", "query": query, "answer": answer, "text": question}
+    assert work_out("subtract(5, -3), multiply(#0, const_100)")[0] == "5 - (-3) = 8; 8 * 100 = 800"
+    assert work_out("multiply(200, 12.5%)") == ("200 * 12.5% = 25", 25.0)
+    for unusable in ("table_average(net income ( loss ), none)", "greater(3, 2)", "divide(1, const_0)", "add(#4, 1)"):
+        assert work_out(unusable) is None
 
 
-def test_parse_query_handles_multiline_context():
-    context, question = parse_query(_finqa_row("what?", "line one\n| a | b |", "1")["query"])
-    assert context == "line one\n| a | b |" and question == "what?"
+def test_training_answers_show_their_working_and_distrust_bad_labels():
+    def answer(program, result, written):
+        return write_answer({"program": program, "exe_ans": result, "answer": written})
+
+    growth = "subtract(15, 12), divide(#0, 12)"
+    assert answer(growth, 0.25, "25%") == "15 - 12 = 3; 3 / 12 = 0.25, so the answer is 25% [1]."
+    assert answer(f"{growth}, multiply(#1, const_100)", 25.0, "25%").endswith("the answer is 25% [1].")
+    assert answer("divide(7, 2)", 3.5, "3.5").endswith("the answer is 3.5 [1].")
+    assert answer(growth, 0.25, "56.25%") is None  # the annotator disagrees with the calculation
+    assert answer(growth, 0.5, "") is None  # so does FinQA's own result
+    assert answer("greater(3, 2)", "yes", "yes") is None
 
 
 def test_convert_uses_the_production_prompt_and_adds_refusals():
-    rows = [_finqa_row(f"question {i}?", f"context {i}", str(i)) for i in range(20)]
+    rows = [_finqa_row(f"question {i}?", f"add({i}, 1)", i + 1.0, str(i + 1), f"context {i}") for i in range(20)]
     examples = convert(rows, negatives=0.25)
     assert len(examples) == 25
-    refusals = [e for e in examples if e["messages"][-1]["content"] == NOT_FOUND]
+    refusals = [e for e in examples if e["gold"] == NOT_FOUND]
     assert len(refusals) == 5
     for example in refusals:
+        assert example["messages"][-1]["content"] == NOT_FOUND
         user = example["messages"][1]["content"]
         number = re.search(r"question (\d+)\?", user).group(1)
         assert f"context {number}\n" not in user  # the evidence really is absent
-    answered = next(e for e in examples if e["messages"][-1]["content"] != NOT_FOUND)
+    answered = next(e for e in examples if e["gold"] != NOT_FOUND)
     assert answered["messages"][0]["role"] == "system"
-    assert answered["messages"][-1]["content"].endswith("[1]")
+    assert "||2018|\n|---|---|\n|revenue|15|" in answered["messages"][1]["content"]
+    assert is_correct(answered["messages"][-1]["content"], answered["gold"])
+
+
+def test_training_skips_unchecked_rows_but_the_test_set_keeps_them():
+    rows = [_finqa_row("a?", "add(1, 1)", 2.0, "2"), _finqa_row("b?", "table_max(revenue, none)", 15.0, "15")]
+    assert [example["gold"] for example in convert(rows)] == ["2.0"]
+    assert sorted(example["gold"] for example in convert(rows, keep_all=True)) == ["15.0", "2.0"]
 
 
 @pytest.mark.parametrize(
@@ -444,6 +467,10 @@ def test_convert_uses_the_production_prompt_and_adds_refusals():
         ("1,204.7", "1204.7 [1]", True),
         ("3.9", "3.8 [1]", False),
         ("It was 3.8, then rose to 9.0", "3.8 [1]", False),  # the final number decides
+        ("It fell 2.91% from 2010 to 2011 [1].", "-0.0291", True),  # years don't count
+        ("The plan ends in 2011 [1].", "2011.0", True),  # unless the answer is a year
+        ("199 / 1037 = 0.1919, so the answer is 0.1919 [1].", "0.1919", True),  # not the year 1919
+        ("The ratio in FY2011 was 0.2027%.", "0.00203", True),
         ("no figure here", "3.8 [1]", False),
         ("yes, it did [1]", "yes [1]", True),
         ("no [1]", "yes [1]", False),
@@ -526,6 +553,7 @@ def test_bm25_ranks_matching_text_first_and_can_be_limited_to_one_file():
         ("The ratio is 24.3", "24.26", True),
         ("ROA was 1.43%", "0.01", True),  # rounds to the gold figure
         ("ROA was 2.1%", "0.01", False),
+        ("The ratio was 0.1919 in FY2019", "0.19", True),  # 1919 here isn't a year
         ("The margin was 0.654", "65.4%", True),
         ("The change was (3.7) days", "-3.7", True),
         ("Restructuring costs were 0 [1]", "0", True),

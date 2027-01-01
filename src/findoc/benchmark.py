@@ -28,6 +28,7 @@ import pymupdf
 from .chunking import chunk_document
 from .config import Settings
 from .embedding import Embedder, SentenceTransformerEmbedder
+from .finetune.evaluate import YEAR_RE
 from .ingest import load_document
 from .llm import build_llm, generate_all
 from .models import Answer, Chunk, Document, Element, Hit
@@ -41,7 +42,6 @@ CUTOFFS = (1, 3, 6, 10)
 _FIGURE_RE = re.compile(r"^-?\$?\d[\d,]*(?:\.\d+)?%?$")
 _NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _CITATION_RE = re.compile(r"\[\d+\]")
-_YEAR_RE = re.compile(r"\b(?:FY\s?)?(?:19|20)\d\d\b(?![.,]\d)", re.I)
 
 
 # --- data ---
@@ -210,7 +210,7 @@ def score_figure(prediction: str, gold: str) -> bool:
     It may be off by 0.5%, or by rounding at the gold figure's precision, and 12% matches 0.12.
     Years and citations are ignored. So is the sign, because filings print outflows in brackets.
     """
-    text = _YEAR_RE.sub(" ", _CITATION_RE.sub(" ", prediction))
+    text = YEAR_RE.sub(" ", _CITATION_RE.sub(" ", prediction))
     numbers = _NUMBER_RE.findall(text)
     if not numbers:
         return False
