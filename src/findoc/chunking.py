@@ -16,13 +16,16 @@ SECTION_RE = re.compile(
     r")\s*$",
     re.IGNORECASE,
 )
+# "Item 8 of this report" and "Note 5 to the statements" are prose that mentions a section.
+_MENTION_RE = re.compile(r"^\s*(?:part|item|note)\s+\w+,?\s+(?-i:[a-z])", re.IGNORECASE)
+MAX_HEADING_CHARS = 130  # the standard headings of Items 5 and 7 run to about 120 and 95
 
 
 def _section_of(text: str) -> str | None:
     """Return the last heading in a text element. Long lines are prose, not headings."""
     heading = None
     for line in text.splitlines():
-        if len(line) <= 90 and SECTION_RE.match(line):
+        if len(line) <= MAX_HEADING_CHARS and SECTION_RE.match(line) and not _MENTION_RE.match(line):
             heading = line.strip()
     return heading
 
@@ -58,9 +61,10 @@ def _split_table(text: str, size: int) -> list[str]:
     if len(text) <= size:
         return [text]
     lines = text.splitlines()
-    is_markdown = len(lines) > 1 and set(lines[1]) <= set("|-: ")
-    header = lines[:2] if is_markdown else []
-    rows = lines[2:] if is_markdown else lines
+    # The header is everything down to the |---| line: column labels from above the table, if any,
+    # then the table's first row.
+    rule = next((i for i, line in enumerate(lines) if "---" in line and set(line) <= set("|-: ")), -1)
+    header, rows = lines[: rule + 1], lines[rule + 1 :]
     parts: list[str] = []
     current: list[str] = []
     length = sum(len(line) + 1 for line in header)

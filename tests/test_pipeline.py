@@ -138,6 +138,49 @@ def test_blank_page_is_not_reported_as_scanned(tmp_path, no_tesseract):
     assert doc.elements == [] and doc.skipped_pages == []
 
 
+def test_years_above_a_table_stay_with_its_figures(tmp_path):
+    import pymupdf
+
+    path = tmp_path / "statement.pdf"
+    pdf = pymupdf.open()
+    page = pdf.new_page()
+    page.insert_text((60, 90), "Consolidated Statements of Income", fontsize=11)
+    page.insert_text((60, 112), "Years ended June 30", fontsize=10)
+    page.insert_text((60, 126), "(in millions)", fontsize=10)
+    for x, year in ((325, "2023"), (415, "2022")):
+        page.insert_text((x, 126), year, fontsize=10)
+    for index, row in enumerate((("Net sales", "14,694", "14,544"), ("Cost of sales", "11,969", "11,724"), ("Net income", "1,058", "815"))):
+        for x, cell in zip((65, 325, 415), row):
+            page.insert_text((x, 146 + 24 * index), cell, fontsize=10)
+    for x in (60, 320, 410, 500):
+        page.draw_line((x, 130), (x, 202))
+    for y in (130, 154, 178, 202):
+        page.draw_line((60, y), (500, y))
+    pdf.save(path)
+    pdf.close()
+
+    chunks = chunk_document(ingest.load_document(path, Settings()))
+    table = next(chunk for chunk in chunks if chunk.kind == "table")
+    assert table.text.index("2023") < table.text.index("2022") < table.text.index("14,694")
+    assert table.section == "Consolidated Statements of Income"
+
+
+def test_table_is_rebuilt_from_words_when_detection_loses_a_figure():
+    class Table:
+        class header:
+            external = False
+
+        def to_markdown(self):
+            return "|One Year|994,856|\n|---|---|\n|Two Years|Two Years|"
+
+    def line(y, label, figure):
+        return [(10, y, 60, y + 10, label, 0, 0, 0), (200, y, 240, y + 10, figure, 0, 0, 1)]
+
+    words = line(0, "One", "994,856") + line(20, "Two", "4,331")
+    assert ingest._table_text(Table(), words, []) == "One | 994,856\nTwo | 4,331"
+    assert ingest._table_text(Table(), words[:2], []).startswith("|One Year|")  # nothing lost
+
+
 def test_unstructured_reads_docx_tables(tmp_path):
     docx = pytest.importorskip("docx")
     pytest.importorskip("unstructured")
@@ -176,6 +219,14 @@ def test_chunks_never_span_pages_and_carry_sections():
     assert all(chunk.section.startswith("Item 7") for chunk in chunks)
 
 
+def test_long_standard_headings_count_and_mentions_of_a_section_do_not():
+    mda = "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations"
+    texts = ["Item 6. [Reserved]", mda, "Net sales rose 3%.", "Item 8 of this Annual Report has details.", "Margins fell."]
+    chunks = chunk_document(Document("a.pdf", [Element("text", text, 1) for text in texts]))
+    assert chunks[-1].section == mda
+    assert next(chunk for chunk in chunks if "Net sales" in chunk.text).section == mda
+
+
 def test_prose_split_never_cuts_a_figure_and_covers_all_text():
     text = " ".join(f"Segment {i} revenue was $1,234.{i:02d} million." for i in range(100))
     pieces = _split_prose(text, 200, 40)
@@ -200,6 +251,13 @@ def test_oversized_table_repeats_header_in_every_part():
     assert len(parts) > 1
     assert all(part.startswith(header) for part in parts)
     assert sum(part.count("| Row ") for part in parts) == 200
+
+    labels = "(in millions) | 2023 | 2022"
+    parts = _split_table(f"{labels}\n{header}\n{rows}", 300)
+    assert len(parts) > 1 and all(part.startswith(f"{labels}\n{header}") for part in parts)
+
+    nil = _split_table("\n".join(["Total | 5", "- | -", *(f"Row {i} | {i}" for i in range(100))]), 300)
+    assert all(len(part) <= 300 for part in nil)  # a row of dashes is data, not a header to repeat
 
 
 # --- stores share one contract ---
