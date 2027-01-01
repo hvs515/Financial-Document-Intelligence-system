@@ -440,6 +440,8 @@ def test_finqa_programs_become_written_arithmetic():
     ("6569200 * 4.55 = 29847580; 29847580 / 1000000 = 2.985, so the answer is 2.985 [1].",
      "6569200 * 4.55 = 29889860; 29889860 / 1000000 = 29.89, so the answer is 29.89 [1]."),
     ("7 / 5 = 1, so the answer is 1 [1].", "7 / 5 = 1.4, so the answer is 1.4 [1]."),
+    ("0.25 * 100 = 29%, so the answer is 29% [1].", "0.25 * 100 = 25%, so the answer is 25% [1]."),
+    ("12.5% - 10% = 3%, so the answer is 3% [1].", "12.5% - 10% = 2.5%, so the answer is 2.5% [1]."),
 ])
 def test_redo_corrects_written_arithmetic(written, redone):
     assert redo(written)[0] == redone
@@ -449,6 +451,7 @@ def test_redo_corrects_written_arithmetic(written, redone):
     "15 - 12 = 3; 3 / 12 = 0.25, so the answer is 25% [1].",
     "3 / 7 = 0.43, so the answer is 43% [1].",  # right to the precision it shows
     "1.8 * 64.2 = 115.56, so the answer is 115.56 [1].",
+    "173 / 503 = 0.344; 0.344 * 100 = 34.4%, so the answer is 34.4% [1].",
     "Revenue rose from 12 to 15, which is 26% [1].",  # not in the fixed form
     "19 / 19 + 57 = 0.25, so the answer is 25% [1].",
     "10 / 4 = 2.6, so the answer is 99 [1].",  # not the result of its own working

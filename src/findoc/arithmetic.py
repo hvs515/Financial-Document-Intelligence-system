@@ -87,6 +87,12 @@ def redo(answer: str) -> tuple[str, list[str] | None]:
             shown, value = calculate(left, symbol, right)
         except (ArithmeticError, TypeError, ValueError):
             return answer, None
+        if written.endswith("%"):
+            # "0.344 * 100 = 34.4%" gives 34.4, while "12.5% - 10% = 2.5%" gives 0.025.
+            percent = read_number(written) * 100
+            if abs(percent - value) < abs(percent / 100 - value):
+                value /= 100
+            shown = f"{show(value * 100)}%"
         if _is_right(written, value):
             shown = written
         results[written.replace(",", "")] = (shown, value)
